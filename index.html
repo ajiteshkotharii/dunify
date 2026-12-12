@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dunify — Websites, Social & Cafe Branding in Dehradun</title>
+<meta name="description" content="Dunify is a student-run studio in Dehradun building websites, running social media and branding cafes for local businesses. Early-bird prices, full attention.">
+<meta name="theme-color" content="#F1EADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dunify — Websites, Social & Cafe Branding in Dehradun">
+<meta property="og:description" content="Your customers are searching for you. What do they find? Websites, social media and cafe branding from a student-run studio in Dehradun.">
+<meta property="og:url" content="https://dunify.github.io/">
+<meta property="og:image" content="https://dunify.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+/* ================= THEME (locked) ================= */
+:root{
+  --tobacco:#B59E7D;
+  --vanilla:#F1EADA;
+  --mountain:#AAA396;
+  --sand:#CEC1A8;
+  --mahogany:#584738;
+  --text:#584738;
+  --muted:rgba(88,71,56,.72);
+  --line:rgba(88,71,56,.14);
+  --card:rgba(206,193,168,.45);
+  --alt:#EAE2D0;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (hover:none){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--vanilla);color:var(--text);font-family:var(--sans);
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+body.no-scroll{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0;color:var(--mahogany)}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg,canvas{display:block;max-width:100%}
+::selection{background:var(--mahogany);color:var(--vanilla)}
+:focus-visible{outline:2px solid var(--mahogany);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media (max-width:600px){.wrap{width:calc(100% - 32px)}}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tobacco);font-weight:700;margin:0}
+.sect{position:relative;z-index:2;background:var(--vanilla);padding:clamp(64px,10vw,128px) 0}
+.sect.alt{background:var(--alt)}
+.sect-h{font-size:clamp(30px,5.4vw,64px);letter-spacing:-.035em;margin:14px 0 0;max-width:16ch;color:var(--mahogany)}
+
+/* ================= LIQUID GLASS BUTTONS ================= */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;font-family:var(--sans);font-size:15px;font-weight:600;
+  border:1px solid transparent;border-radius:18px;cursor:pointer;text-decoration:none;
+  transition:transform .15s cubic-bezier(.2,.8,.2,1),
+             box-shadow .2s ease,
+             filter .2s ease;
+  -webkit-tap-highlight-color:transparent;
+  overflow:hidden;
+}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:14px}
+.btn-xl{padding:22px 48px;font-size:20px;border-radius:22px;font-weight:700}
+@media (max-width:480px){
+  .btn-xl{padding:18px 32px;font-size:17px}
+}
+.btn-glass{
+  color:var(--mahogany);
+  background:rgba(206,193,168,.55);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -1px 0 rgba(88,71,56,.06),
+    0 4px 18px rgba(88,71,56,.1);
+}
+@media (hover:hover){
+  .btn-glass:hover{
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.8),
+      inset 0 -1px 0 rgba(88,71,56,.08),
+      0 6px 22px rgba(88,71,56,.16);
+  }
+}
+.btn-primary{
+  color:var(--vanilla);
+  background:rgba(88,71,56,.9);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -2px 0 rgba(0,0,0,.14),
+    0 8px 22px rgba(88,71,56,.28);
+}
+@media (hover:hover){
+  .btn-primary:hover{
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 -2px 0 rgba(0,0,0,.16),
+      0 10px 26px rgba(88,71,56,.34);
+  }
+}
+.btn::before{
+  content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(115deg,transparent 0%,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%,transparent 100%);
+  transition:left .65s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.btn-primary::before{
+  background:linear-gradient(115deg,transparent 0%,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%,transparent 100%);
+}
+@media (hover:hover){.btn:hover::before{left:100%}}
+.btn.sheen::before{animation:sheen .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheen{from{left:-100%}to{left:100%}}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn:disabled::before{display:none}
+
+/* ================= PROGRESS ================= */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:rgba(88,71,56,.06);pointer-events:none}
+.progress i{display:block;height:100%;width:0;background:var(--mahogany);transition:width .08s linear}
+
+/* ================= NAV ================= */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:calc(10px + env(safe-area-inset-top)) 12px 10px;
+  pointer-events:none;
+}
+.nav-in{
+  pointer-events:auto;
+  width:100%;max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 10px 8px 20px;border-radius:20px;
+  background:rgba(241,234,218,.62);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.65),
+    inset 0 -1px 0 rgba(88,71,56,.05),
+    0 6px 24px rgba(88,71,56,.08);
+}
+.brand{
+  font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:-.045em;
+  color:var(--mahogany);flex-shrink:0;
+}
+.nav-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-start{display:none}
+.nav.past-hero .nav-start{display:inline-flex}
+@media (max-width:380px){
+  .nav-in{padding:6px 8px 6px 14px;gap:6px;border-radius:16px}
+  .brand{font-size:16px}
+  .nav-act{gap:4px}
+  .nav-start{padding:7px 12px;font-size:11px;border-radius:11px}
+  .nav-contact{padding:7px 10px;font-size:11px;border-radius:11px}
+}
+@media (max-width:340px){
+  .brand{font-size:14px}
+  .nav-start{padding:6px 9px;font-size:10px}
+  .nav-contact{padding:6px 8px;font-size:10px}
+}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;z-index:2;min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 24px 80px;background:var(--vanilla);overflow:hidden;
+}
+.hero-inner{
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(36px,6vw,64px);text-align:center;max-width:100%;
+}
+.hero-title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(72px,20vw,260px);line-height:.86;letter-spacing:-.055em;
+  color:var(--mahogany);margin:0;
+  animation:heroIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero-cta{animation:heroIn 1.2s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes heroIn{
+  from{opacity:0;filter:blur(22px);transform:translateY(24px)}
+  to{opacity:1;filter:blur(0);transform:none}
+}
+
+/* ================= HOW IT WORKS ================= */
+.how-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:clamp(32px,5vw,56px);
+}
+@media (max-width:820px){.how-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.how-grid{grid-template-columns:1fr}}
+.how-step{
+  padding:24px 20px;border-radius:20px;
+  background:rgba(206,193,168,.42);
+  border:1px solid rgba(88,71,56,.09);
+}
+.how-step b{
+  display:block;font-family:var(--serif);font-weight:900;
+  font-size:clamp(32px,4.5vw,46px);line-height:1;letter-spacing:-.03em;
+  color:var(--tobacco);margin-bottom:10px;
+}
+.how-step h3{font-size:20px;margin-bottom:6px;color:var(--mahogany)}
+.how-step p{font-size:14px;line-height:1.55;color:var(--muted)}
+
+/* ================= FAQ ================= */
+.faq{margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(88,71,56,.12)}
+.faq-item{border-bottom:1px solid rgba(88,71,56,.12)}
+.faq-q{
+  width:100%;background:none;border:0;text-align:left;
+  padding:22px 44px 22px 0;font-family:var(--sans);
+  font-size:clamp(16px,2vw,19px);font-weight:600;color:var(--mahogany);
+  cursor:pointer;position:relative;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:6px;top:50%;
+  transform:translateY(-50%);font-size:24px;color:var(--tobacco);
+  font-weight:400;transition:transform .25s;
+}
+.faq-q[aria-expanded="true"]::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 0 22px;color:var(--muted);max-width:62ch;font-size:15px;line-height:1.65}
+
+/* ================= FOOTER ================= */
+footer{
+  position:relative;z-index:2;background:var(--sand);
+  border-top:1px solid rgba(88,71,56,.12);
+  padding-top:clamp(48px,7vw,80px);overflow:hidden;
+}
+.foot-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.foot-contact{display:flex;flex-direction:column;gap:10px}
+.foot-contact a,.foot-contact button{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15px;color:var(--mahogany);
+  background:none;border:0;padding:0;text-align:left;
+  cursor:pointer;font-family:var(--sans);
+}
+.foot-contact a span,.foot-contact button span{
+  color:var(--muted);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;min-width:78px;
+}
+@media (hover:hover){.foot-contact a:hover,.foot-contact button:hover{color:#3B2F27}}
+.wordmark{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(64px,18vw,260px);line-height:.78;letter-spacing:-.055em;
+  color:rgba(88,71,56,.08);text-align:center;white-space:nowrap;
+  user-select:none;pointer-events:none;
+  margin-top:clamp(40px,6vw,80px);
+}
+.foot-bottom{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:22px 0 30px;font-size:12px;color:var(--muted);
+  border-top:1px solid rgba(88,71,56,.14);margin-top:-10px;
+}
+
+/* ================= FLOATING ================= */
+.wa-float{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:95;width:52px;height:52px;border-radius:16px;
+  display:grid;place-items:center;
+  background:rgba(88,71,56,.9);color:var(--vanilla);
+  font-size:11px;font-weight:700;letter-spacing:.02em;
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -2px 0 rgba(0,0,0,.14),
+    0 8px 22px rgba(88,71,56,.28);
+  transition:transform .12s ease;
+  text-align:center;line-height:1.05;
+}
+.wa-float:active{transform:scale(.95)}
+.mute{
+  position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:96;width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(206,193,168,.6);color:var(--mahogany);
+  border:1px solid rgba(255,255,255,.55);cursor:pointer;
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -1px 0 rgba(88,71,56,.06),
+    0 4px 18px rgba(88,71,56,.1);
+  transition:transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.mute:active{transform:scale(.94)}
+.mute .slash{display:none}
+.mute.muted .wave{display:none}
+.mute.muted .slash{display:block}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));
+  transform:translate(-50%,20px);z-index:400;opacity:0;pointer-events:none;
+  background:var(--mahogany);color:var(--vanilla);
+  padding:12px 22px;border-radius:16px;
+  font-size:14px;font-weight:600;max-width:90vw;text-align:center;
+  transition:opacity .25s,transform .25s;
+  box-shadow:0 12px 34px rgba(88,71,56,.35);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= REVEAL ================= */
+.reveal{
+  transition:opacity .7s cubic-bezier(.2,.8,.2,1),
+             transform .7s cubic-bezier(.2,.8,.2,1),
+             filter .7s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.pre{opacity:0;transform:translateY(20px);filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal.pre{opacity:1;transform:none;filter:none;transition:none}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+
+/* ================= FLOW OVERLAY ================= */
+.flow{
+  position:fixed;inset:0;z-index:200;display:none;flex-direction:column;
+  background:var(--vanilla);
+}
+.flow.open{display:flex}
+.flow-top{
+  flex:0 0 auto;display:flex;align-items:center;gap:16px;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+  border-bottom:1px solid rgba(88,71,56,.1);
+  width:min(1000px,100%);margin:0 auto;
+}
+.flow-step{flex:1;min-width:0}
+#stepLabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tobacco);font-weight:700}
+.flow-bar{
+  height:3px;border-radius:99px;background:rgba(88,71,56,.1);
+  margin-top:8px;overflow:hidden;max-width:280px;
+}
+.flow-bar i{
+  display:block;height:100%;width:20%;background:var(--mahogany);
+  border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1);
+}
+.flow-total{text-align:right;line-height:1.1}
+#flowCount{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#flowTotal{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);font-weight:900;color:var(--mahogany)}
+.flow-close{
+  width:40px;height:40px;border-radius:14px;
+  border:1px solid rgba(88,71,56,.18);
+  background:rgba(206,193,168,.6);color:var(--mahogany);
+  font-size:22px;line-height:1;cursor:pointer;flex:0 0 auto;
+  display:grid;place-items:center;transition:background .2s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+@media (hover:hover){.flow-close:hover{background:var(--sand)}}
+.flow-body{
+  flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:24px 16px 40px;width:min(1000px,100%);margin:0 auto;
+}
+.flow-h{font-size:clamp(24px,4vw,38px);letter-spacing:-.035em;margin-bottom:8px;color:var(--mahogany)}
+.flow-p{color:var(--muted);font-size:15px;max-width:56ch;margin-bottom:22px}
+
+/* choose */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pkg{
+  position:relative;border:1px solid rgba(88,71,56,.14);border-radius:20px;
+  padding:20px;background:var(--card);
+  display:flex;flex-direction:column;gap:8px;
+  transition:border-color .25s,background .25s,opacity .25s;
+}
+.pkg.is-sel{border-color:rgba(88,71,56,.5);background:rgba(206,193,168,.9)}
+.pkg.is-locked{opacity:.62}
+.pkg-hero{
+  grid-column:1/-1;padding:26px;
+  background:rgba(181,158,125,.35);
+  border-color:rgba(88,71,56,.4);
+  box-shadow:0 0 0 1px rgba(88,71,56,.1),0 8px 28px rgba(88,71,56,.08);
+}
+.badge{
+  position:absolute;top:-10px;left:20px;
+  background:var(--mahogany);color:var(--vanilla);
+  font-size:10px;font-weight:800;letter-spacing:.16em;
+  padding:5px 12px;border-radius:10px;
+}
+.pkg h3{font-size:clamp(17px,2vw,21px);letter-spacing:-.02em}
+.pkg-hero h3{font-size:clamp(21px,3vw,28px)}
+.pkg-price{font-family:var(--serif);font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--mahogany)}
+.pkg-hero .pkg-price{font-size:clamp(28px,4vw,40px)}
+.pkg-price small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted)}
+.pkg-note{font-size:13px;color:var(--mahogany);opacity:.8}
+.pkg-list{list-style:none;padding:0;margin:6px 0 10px;display:flex;flex-direction:column;gap:5px}
+.pkg-list li{font-size:13.5px;color:var(--muted);padding-left:16px;position:relative}
+.pkg-list li::before{
+  content:"";position:absolute;left:0;top:.55em;
+  width:6px;height:6px;border-radius:50%;background:var(--tobacco);
+}
+.pkg-act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.locked{font-size:13px;color:var(--mahogany);font-weight:600}
+.added-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:8px 14px;border-radius:11px;
+  background:rgba(88,71,56,.14);
+  color:var(--mahogany);
+  font-size:12.5px;font-weight:600;
+  letter-spacing:.01em;
+}
+
+/* cart bar */
+.flow-foot{
+  flex:0 0 auto;width:min(1000px,100%);margin:0 auto;
+  padding:0 16px calc(16px + env(safe-area-inset-bottom));
+}
+.cartbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 12px 12px 20px;border-radius:20px;
+  background:rgba(206,193,168,.9);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    0 12px 32px rgba(88,71,56,.16);
+  animation:slideUp .3s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes slideUp{from{transform:translateY(120%);opacity:0}to{transform:translateY(0);opacity:1}}
+.cart-sum{display:flex;flex-direction:column;line-height:1.15}
+.cart-sum strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cart-sum span{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:900;color:var(--mahogany)}
+@media (max-width:380px){
+  .cartbar{padding:10px;gap:8px;border-radius:16px}
+  .cart-sum strong{font-size:10px}
+  .cart-sum span{font-size:18px}
+  .btn-continue{padding:12px 16px;font-size:13px}
+}
+.flow-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn-continue{padding:14px 30px;font-size:16px;white-space:nowrap;border-radius:16px}
+
+/* customise */
+.cblock{
+  border:1px solid rgba(88,71,56,.14);border-radius:20px;
+  padding:20px;margin-bottom:16px;background:var(--card);
+}
+.cblock h3{font-size:20px;margin-bottom:14px;color:var(--mahogany)}
+.clabel{
+  display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tobacco);margin:16px 0 8px;font-weight:700;
+}
+.cblock .clabel:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  background:rgba(241,234,218,.75);border:1px solid rgba(88,71,56,.2);
+  border-radius:12px;padding:8px 14px;font-size:13.5px;font-weight:500;
+  color:var(--mahogany);cursor:pointer;transition:.18s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  -webkit-tap-highlight-color:transparent;
+}
+.chip.on{background:var(--mahogany);color:var(--vanilla);border-color:var(--mahogany);font-weight:600}
+@media (hover:hover){
+  .chip:not(.on):hover{background:var(--vanilla);border-color:rgba(88,71,56,.4)}
+}
+.cfield{display:block}
+.cinput,textarea{
+  width:100%;background:rgba(241,234,218,.85);
+  border:1px solid rgba(88,71,56,.2);border-radius:14px;
+  padding:12px 14px;color:var(--mahogany);font-family:var(--sans);font-size:15px;
+  transition:border-color .2s,background .2s;resize:vertical;
+}
+.cinput:focus,textarea:focus{outline:none;border-color:rgba(88,71,56,.55);background:var(--vanilla)}
+textarea{min-height:74px;line-height:1.5}
+.cinput::placeholder,textarea::placeholder{color:rgba(88,71,56,.4)}
+.ex{
+  display:block;margin-top:8px;font-style:normal;font-size:13px;
+  color:var(--muted);border-left:2px solid rgba(181,158,125,.9);padding-left:10px;
+}
+.exbtn{
+  margin-top:8px;background:none;border:1px dashed rgba(88,71,56,.32);
+  border-radius:11px;padding:7px 14px;font-size:12.5px;
+  color:var(--mahogany);cursor:pointer;transition:.2s;
+}
+@media (hover:hover){.exbtn:hover{background:rgba(241,234,218,.9)}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+
+/* uniform builder */
+.uniform-block{padding:22px}
+.uniform-grid{
+  display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start;
+  margin-top:6px;
+}
+@media (max-width:720px){.uniform-grid{grid-template-columns:1fr;gap:20px}}
+.uniform-preview{order:2}
+.uniform-controls{order:1}
+@media (max-width:720px){.uniform-preview,.uniform-controls{order:initial}}
+.tshirt-stage{
+  position:relative;width:100%;aspect-ratio:3/3.6;
+  background:rgba(241,234,218,.7);border-radius:16px;
+  border:1px solid rgba(88,71,56,.1);
+  display:flex;align-items:center;justify-content:center;
+  padding:8px;overflow:hidden;
+}
+.tshirt-wrap{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  transform-origin:center center;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  will-change:transform;
+}
+.tshirt-wrap svg{width:100%;height:100%;max-width:340px}
+.uniform-preview .tiny{margin-top:10px}
+
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{
+  width:32px;height:32px;border-radius:10px;
+  background:var(--sw);border:2px solid transparent;
+  cursor:pointer;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(88,71,56,.18);
+  transition:transform .15s,border-color .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.swatch.on{border-color:var(--mahogany);transform:scale(1.05)}
+.swatch-custom{
+  width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;cursor:pointer;
+  background:conic-gradient(from 0deg,#c9a2a2,#a2c9a2,#a2a2c9,#c9c9a2,#c9a2c2,#a2c9c9,#c9a2a2);
+  border:1px solid rgba(88,71,56,.2);position:relative;overflow:hidden;
+}
+.swatch-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.swatch-custom span{
+  color:var(--vanilla);font-size:16px;font-weight:700;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);pointer-events:none;line-height:1;
+}
+.measure-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:16px;flex-wrap:wrap;
+}
+.measure-head .clabel{margin:0}
+.unit-toggle{
+  display:inline-flex;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(88,71,56,.22);
+  background:rgba(241,234,218,.75);
+}
+.unit-btn{
+  padding:5px 12px;border:0;background:none;
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  color:var(--mahogany);cursor:pointer;transition:.15s;
+}
+.unit-btn.on{background:var(--mahogany);color:var(--vanilla)}
+.measure-row{margin:12px 0}
+.measure-label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:12.5px;color:var(--mahogany);margin-bottom:5px;
+}
+.measure-label span:last-child{
+  font-family:var(--sans);font-weight:600;color:var(--tobacco);font-size:13px;
+}
+.measure-slider{
+  width:100%;-webkit-appearance:none;appearance:none;
+  height:4px;border-radius:4px;background:rgba(88,71,56,.18);
+  outline:none;padding:0;margin:8px 0;
+}
+.measure-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--mahogany);cursor:pointer;
+  box-shadow:0 2px 6px rgba(88,71,56,.3);
+  border:2px solid var(--vanilla);
+}
+.measure-slider::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--mahogany);cursor:pointer;
+  border:2px solid var(--vanilla);
+  box-shadow:0 2px 6px rgba(88,71,56,.3);
+}
+.measure-slider::-moz-range-track{
+  height:4px;border-radius:4px;background:rgba(88,71,56,.18);
+}
+.stepper{
+  display:inline-flex;align-items:center;gap:0;
+  border:1px solid rgba(88,71,56,.22);border-radius:12px;
+  background:rgba(241,234,218,.75);overflow:hidden;
+}
+.stepper-btn{
+  width:38px;height:38px;border:0;background:none;
+  font-size:20px;color:var(--mahogany);cursor:pointer;
+  display:grid;place-items:center;
+  transition:background .15s;
+}
+@media (hover:hover){.stepper-btn:hover{background:rgba(88,71,56,.08)}}
+.stepper-btn:active{background:rgba(88,71,56,.15)}
+#uniformQty{
+  min-width:44px;text-align:center;font-family:var(--serif);
+  font-weight:900;font-size:18px;color:var(--mahogany);
+}
+.print-options{display:grid;gap:8px}
+.print-opt{
+  display:block;text-align:left;padding:12px 14px;
+  border:1px solid rgba(88,71,56,.18);border-radius:14px;
+  background:rgba(241,234,218,.75);cursor:pointer;
+  transition:.18s;-webkit-tap-highlight-color:transparent;
+}
+.print-opt.on{
+  border-color:var(--mahogany);background:rgba(181,158,125,.35);
+  box-shadow:0 0 0 1px var(--mahogany);
+}
+@media (hover:hover){.print-opt:not(.on):hover{background:var(--vanilla)}}
+.print-opt b{display:block;font-size:14px;color:var(--mahogany);font-weight:600}
+.print-opt em{
+  display:block;font-style:normal;font-size:12px;
+  color:var(--muted);margin-top:2px;
+}
+.print-upload,.print-design{
+  margin-top:12px;padding:14px;
+  border-radius:14px;background:rgba(241,234,218,.7);
+  border:1px dashed rgba(88,71,56,.28);
+}
+.print-upload input[type="file"]{
+  width:100%;font-size:13px;color:var(--mahogany);
+  margin-bottom:6px;
+}
+.print-upload input[type="file"]::file-selector-button{
+  background:var(--mahogany);color:var(--vanilla);border:0;
+  padding:8px 14px;border-radius:10px;margin-right:10px;
+  font-family:var(--sans);font-weight:600;font-size:13px;cursor:pointer;
+}
+.uniform-total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-top:18px;padding-top:14px;
+  border-top:1px solid rgba(88,71,56,.15);
+}
+.uniform-total span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.uniform-total b{font-family:var(--serif);font-size:24px;font-weight:900;color:var(--mahogany)}
+
+/* get */
+.getblock{
+  border:1px solid rgba(88,71,56,.14);border-radius:20px;
+  padding:22px;margin-bottom:16px;background:var(--card);
+}
+.getblock h3{font-size:clamp(19px,2.6vw,26px);margin-bottom:10px;color:var(--mahogany)}
+.getp{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:60ch}
+.getcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.getcols h4{
+  font-family:var(--sans);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--tobacco);margin:0 0 8px;font-weight:700;
+}
+.getcols ul,.getcols ol{
+  margin:0;padding-left:16px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.getcols li{font-size:13.5px;color:var(--muted)}
+.delivery{margin-top:16px;font-size:13px;color:var(--mahogany);font-weight:600}
+.paynote{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  font-size:13px;color:var(--mahogany);
+  background:rgba(181,158,125,.28);
+  border:1px solid rgba(88,71,56,.15);
+}
+.demo{
+  margin-top:16px;border:1px dashed rgba(88,71,56,.3);
+  border-radius:14px;padding:14px;background:rgba(241,234,218,.6);
+}
+.demo h4{
+  font-family:var(--sans);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--tobacco);margin:0 0 10px;
+}
+.demo-row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);padding:5px 0}
+.demo-row.total{
+  border-top:1px solid var(--line);margin-top:6px;padding-top:9px;
+  color:var(--mahogany);font-weight:700;
+}
+.demo .btn{margin-top:10px}
+.tiny{font-size:12px;color:rgba(88,71,56,.55);margin-top:8px}
+.customsum{
+  margin-top:6px;border:1px solid rgba(88,71,56,.22);
+  border-radius:18px;padding:18px;background:rgba(241,234,218,.65);
+}
+.customsum h4{
+  font-family:var(--sans);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--tobacco);margin:0 0 10px;
+}
+.sumlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.sumlist li{font-size:13.5px;color:var(--muted);line-height:1.5}
+.sumlist b{color:var(--mahogany);font-weight:600}
+.linkbtn{
+  background:none;border:0;color:var(--mahogany);
+  text-decoration:underline;cursor:pointer;font-size:13px;
+  padding:10px 0 0;font-family:var(--sans);
+}
+
+/* extras */
+.extras{display:grid;gap:12px}
+.extra{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;text-align:left;
+  border:1px solid rgba(88,71,56,.16);border-radius:18px;
+  padding:18px;cursor:pointer;background:var(--card);
+  transition:.2s;width:100%;font-family:var(--sans);
+  -webkit-tap-highlight-color:transparent;
+}
+.extra.on{border-color:rgba(88,71,56,.5);background:rgba(206,193,168,.92)}
+.extra h4{font-size:17px;margin-bottom:4px;color:var(--mahogany)}
+.extra p{font-size:13px;color:var(--muted);max-width:52ch}
+.extra .amt{
+  font-family:var(--serif);font-size:19px;font-weight:900;
+  color:var(--mahogany);white-space:nowrap;
+}
+.extra .tick{
+  width:26px;height:26px;border-radius:10px;
+  border:1px solid rgba(88,71,56,.35);
+  display:grid;place-items:center;font-size:13px;
+  flex:0 0 auto;color:transparent;
+}
+.extra.on .tick{background:var(--mahogany);color:var(--vanilla);border-color:var(--mahogany)}
+
+/* review */
+.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+@media (max-width:700px){.form3{grid-template-columns:1fr}}
+.breakdown{
+  border:1px solid rgba(88,71,56,.16);border-radius:20px;
+  padding:20px;background:var(--card);margin-bottom:18px;
+}
+.bd-group{margin-bottom:16px}
+.bd-group:last-of-type{margin-bottom:0}
+.bd-group h4{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--tobacco);margin:0 0 8px;font-weight:700;
+}
+.bd-row{
+  display:flex;justify-content:space-between;gap:14px;
+  font-size:14px;padding:5px 0;color:var(--mahogany);
+}
+.bd-row em{font-style:normal;color:var(--muted);font-size:12.5px;display:block;line-height:1.4}
+.bd-row b{font-weight:600;white-space:nowrap}
+.bd-total{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-top:1px solid rgba(88,71,56,.3);margin-top:16px;padding-top:14px;
+}
+.bd-total span{
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--tobacco);font-weight:700;
+}
+.bd-total strong{
+  font-family:var(--serif);font-size:clamp(26px,4vw,38px);
+  font-weight:900;color:var(--mahogany);
+}
+.paycards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media (max-width:640px){.paycards{grid-template-columns:1fr}}
+.paycard{
+  text-align:left;border:1px solid rgba(88,71,56,.16);border-radius:20px;
+  padding:20px;cursor:pointer;background:var(--card);
+  display:flex;flex-direction:column;gap:6px;transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.paycard.on{
+  border-color:rgba(88,71,56,.6);
+  background:rgba(181,158,125,.42);
+  box-shadow:0 0 0 1px rgba(88,71,56,.2);
+}
+.pc-top{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tobacco);font-weight:700;
+}
+.pc-amt{
+  font-family:var(--serif);font-size:clamp(26px,4vw,36px);
+  font-weight:900;color:var(--mahogany);
+}
+.pc-note{font-size:13px;color:var(--muted);line-height:1.5}
+.terms{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 22px}
+.terms b{color:var(--mahogany);font-weight:600}
+.sendrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.formhint{font-size:13px;color:var(--tobacco);font-weight:600;margin-top:12px;transition:opacity .2s}
+
+/* payment screen */
+.payscreen{
+  text-align:center;padding:10px 0 40px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.payamount{
+  font-family:var(--serif);font-size:clamp(46px,10vw,90px);
+  font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--mahogany);
+}
+.paybox{
+  display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+  background:var(--card);border:1px solid rgba(88,71,56,.18);
+  border-radius:22px;padding:20px;max-width:560px;width:100%;
+  text-align:left;margin-top:6px;
+}
+@media (max-width:560px){.paybox{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.qrwrap{
+  width:176px;height:176px;background:var(--vanilla);
+  border-radius:14px;padding:8px;display:grid;place-items:center;
+  border:1px solid rgba(88,71,56,.16);overflow:hidden;
+}
+.qrwrap img{display:none!important}
+.qrwrap canvas{width:160px!important;height:160px!important;display:block;border-radius:8px}
+.upicopy{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(241,234,218,.9);border:1px dashed rgba(88,71,56,.4);
+  border-radius:12px;padding:10px 14px;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  color:var(--mahogany);cursor:pointer;margin:4px 0 14px;
+  transition:.2s;
+}
+@media (hover:hover){.upicopy:hover{background:var(--vanilla)}}
+.paybox .btn-primary{width:100%}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Dunify</a>
+    <div class="nav-act">
+      <button type="button" class="btn btn-primary btn-sm nav-start" data-action="start">Start your project</button>
+      <a class="btn btn-glass btn-sm nav-contact" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <h1 class="hero-title">Dunify</h1>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary btn-xl" data-action="start">Start your project</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="how">
+    <div class="wrap">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="sect-h reveal">Four steps, start to live.</h2>
+      <div class="how-grid">
+        <div class="how-step reveal">
+          <b>01</b>
+          <h3>Chat</h3>
+          <p>Message on WhatsApp. Tell us the business and what's broken.</p>
+        </div>
+        <div class="how-step reveal">
+          <b>02</b>
+          <h3>Pick a plan</h3>
+          <p>Full price upfront, before you say yes. No retainer you cannot cancel.</p>
+        </div>
+        <div class="how-step reveal">
+          <b>03</b>
+          <h3>We build</h3>
+          <p>First version in days. Two rounds of changes included.</p>
+        </div>
+        <div class="how-step reveal">
+          <b>04</b>
+          <h3>You go live</h3>
+          <p>Domain in your name, Google profile yours, everything handed over.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect alt" id="faq">
+    <div class="wrap">
+      <p class="eyebrow reveal">FAQ</p>
+      <h2 class="sect-h reveal">Straight answers.</h2>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-action="faq" aria-expanded="false">How long does a website take?</button>
+          <div class="faq-a"><p>Five to seven days from when you hand over photos, menu and text. The build itself is quick — waiting on content is what stretches it.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-action="faq" aria-expanded="false">What's the cheapest way to start?</button>
+          <div class="faq-a"><p>The Website package at Rs 2,999 one-time, plus domain and hosting at Rs 2,056 a year. That's a real site you own, live in a week.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-action="faq" aria-expanded="false">Do you take payments through your own account?</button>
+          <div class="faq-a"><p>No. Payments from the Digital Ordering and Payment System go straight into your own UPI or bank account. Dunify never holds your money.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-action="faq" aria-expanded="false">Who owns the domain and the accounts?</button>
+          <div class="faq-a"><p>You do. The domain is registered in your name, the Google profile is yours, and the social logins stay with you.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="eyebrow">Dunify · Dehradun, India</p>
+        <p style="color:var(--muted);max-width:44ch;margin-top:12px;font-size:15px">Websites, social media and cafe branding for local businesses. Student-run, so early clients get early-bird prices.</p>
+      </div>
+      <div class="foot-contact">
+        <a href="mailto:ajiteshkotharii@gmail.com"><span>Email</span>ajiteshkotharii@gmail.com</a>
+        <a href="https://wa.me/919410542286" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>9410542286</a>
+        <a href="tel:+919410542286" data-action="tel"><span>Phone</span>9410542286</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">DUNIFY</div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2025</span> Dunify. Built in Dehradun.</span>
+      <span>Prices in INR. GST not applicable.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919410542286" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Dunify">WA</a>
+
+<button type="button" class="mute" id="muteBtn" data-action="mute" aria-pressed="false" aria-label="Mute sounds">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+    <path class="wave" d="M16 8.6a4.6 4.6 0 0 1 0 6.8"/>
+    <path class="wave" d="M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/>
+    <path class="slash" d="M16 9l5 6M21 9l-5 6"/>
+  </svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="flow" id="flow" role="dialog" aria-modal="true" aria-label="Start your project" aria-hidden="true">
+  <div class="flow-top">
+    <div class="flow-step">
+      <span id="stepLabel">STEP 1 / 5</span>
+      <div class="flow-bar"><i id="flowBar"></i></div>
+    </div>
+    <div class="flow-total">
+      <span id="flowCount">0 items</span>
+      <strong id="flowTotal" aria-live="polite" aria-atomic="true">Rs 0</strong>
+    </div>
+    <button type="button" class="flow-close" data-action="flow-close" aria-label="Close">×</button>
+  </div>
+  <div class="flow-body" id="flowBody"></div>
+  <div class="flow-foot" id="flowFoot"></div>
+</div>
+
+<script>
+/* =========================================================
+   DUNIFY — single file app
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------- CONFIG ---------------- */
+  var CONFIG = {
+    whatsapp: '919410542286',
+    email: 'ajiteshkotharii@gmail.com',
+    phone: '+919410542286',
+    phoneText: '9410542286',
+    upiId: 'yourname@upi',
+    terms: [
+      'The chosen advance starts the work.',
+      'Balance is due on delivery, or before the end of month 1 for monthly-only plans.',
+      'Two rounds of revisions are included.',
+      'Customer provides photos, menu and content.',
+      'Domain is registered in the customer name.'
+    ],
+    packages: {
+      allinone: {
+        name: 'All-in-One',
+        price: 7999,
+        monthly: 6999,
+        type: 'monthly',
+        includes: [
+          'Website + website maintenance',
+          'WhatsApp ordering and Maps setup',
+          'Digital Ordering and Payment System',
+          '25 posts/reels per month',
+          'No extra charges of any kind'
+        ]
+      },
+      website: {
+        name: 'Website',
+        price: 2999,
+        type: 'one',
+        includes: ['Up to 5 pages', 'Mobile-first and fast', 'Google basics + Maps pin', 'WhatsApp and call buttons']
+      },
+      whatsapp: {
+        name: 'WhatsApp Ordering + Google Reviews and Maps Setup',
+        price: 1859,
+        type: 'one',
+        includes: ['WhatsApp ordering link', 'Item images and categories', 'Google Business Profile setup', 'Direct review link']
+      },
+      ordering: {
+        name: 'Digital Ordering and Payment System',
+        price: 5999,
+        type: 'one',
+        includes: ['QR code per table', 'Digital menu with photos', 'Cart and order flow', 'UPI links, money goes to you']
+      },
+      social: {
+        name: 'Social Media Management',
+        price: 3475,
+        type: 'monthly',
+        note: '16 posts/reels per month',
+        includes: ['16 posts/reels per month', 'Monthly content calendar', 'Design, captions, hashtags', 'Monthly report']
+      },
+      menu: {
+        name: 'Menu Redesign',
+        price: 1000,
+        type: 'one',
+        includes: ['Print-ready PDF menu', 'Instagram-friendly posts', 'Consistent type and pricing', '2 rounds of revisions']
+      },
+      cafe: {
+        name: 'Cafe Redesign',
+        price: 4395,
+        type: 'one',
+        includes: ['Cafe site with menu', 'Menu redesign, print + digital', 'Social templates and 6 posts', 'Maps and reviews setup']
+      },
+      uniform: {
+        name: 'Uniform Customisation with delivery',
+        price: 800,
+        type: 'unit',
+        note: 'per T-shirt',
+        includes: ['Custom print on each T-shirt', 'Logo cleanup if needed', 'Delivery included', 'Size breakdown handled']
+      }
+    },
+    details: {
+      allinone: {
+        title: 'All-in-One — Rs 7,999 first month, then Rs 6,999/month',
+        blurb: 'Everything in one place, one price, no surprises. Site, maintenance, ordering, Maps and 25 posts a month.',
+        get: ['Website built and maintained', 'WhatsApp ordering and Maps setup', 'Digital Ordering and Payment System', '25 posts/reels per month', 'No extra charges of any kind'],
+        how: ['One chat to map out the whole thing', 'I build the site and ordering first', 'Socials start, everything stays maintained'],
+        need: ['Business details, logo and photos', 'Menu with prices', 'UPI ID for payments'],
+        delivery: 'Site live in 7 days, socials from week 2'
+      },
+      website: {
+        title: 'Website — Rs 2,999 one-time',
+        blurb: 'A fast, mobile-first site that shows up when people search your name. Built to load quick and look like you mean it.',
+        get: ['Up to 5 pages built around your business', 'Mobile-first layout that loads fast', 'Google basics: titles, descriptions, Maps pin', 'WhatsApp and call buttons wired up', 'Contact form that lands in your inbox'],
+        how: ['We chat on WhatsApp about what you do', 'I build a first version in 5-7 days', 'You review, we do 2 rounds of changes, then it goes live'],
+        need: ['Business name, logo and photos', 'Menu, services or product list', 'Domain preference (registered in your name)'],
+        delivery: '5-7 days from content handover'
+      },
+      whatsapp: {
+        title: 'WhatsApp Ordering + Google Reviews and Maps Setup — Rs 1,859 one-time',
+        blurb: 'Customers message you with a ready-made order instead of typing it out. Plus a Google profile that actually gets reviews.',
+        get: ['WhatsApp ordering link with a tidy prefilled message', 'Item images and category menu', 'Google Business Profile with photos and timings', 'Direct review link to send to happy customers'],
+        how: ['Send your menu and photos', 'I set up the ordering flow and Maps profile', 'You test it, we fix, it goes live'],
+        need: ['Menu with prices and photos', 'Google account access or business details', 'Preferred order message format (I will suggest one)'],
+        delivery: '3-4 days'
+      },
+      ordering: {
+        title: 'Digital Ordering and Payment System — Rs 5,999 one-time',
+        blurb: 'Scan, order, pay. A QR code on the table that takes the order and the money straight to you.',
+        get: ['QR code per table', 'Digital menu with categories and photos', 'Cart and order flow', 'UPI payment links and WhatsApp order delivery', 'Setup on your own UPI or bank account'],
+        how: ['Send your menu and UPI ID', 'I build and test the ordering flow', 'You print the QR codes and go live'],
+        need: ['Menu with prices and photos', 'UPI ID or bank details (yours, not mine)', 'Table numbers if you want per-table QR'],
+        delivery: '5-7 days'
+      },
+      social: {
+        title: 'Social Media Management — Rs 3,475/month',
+        blurb: '16 posts a month, planned, designed and scheduled. Your page stops being a graveyard.',
+        get: ['16 posts/reels per month', 'Content calendar planned a month ahead', 'Design, captions and hashtags', 'Monthly report on what worked'],
+        how: ['We set the style and the goals', 'I plan the month and you approve', 'Posts go out, we review numbers monthly'],
+        need: ['Photos, or access to shoot a few', 'Login access or you post from the calendar', 'Any offers or events to push'],
+        delivery: 'First batch within 4 days, then monthly'
+      },
+      menu: {
+        title: 'Menu Redesign — Rs 1,000 one-time',
+        blurb: 'A menu that does not look like it was made in a hurry. Print-ready and screen-ready.',
+        get: ['Print-ready PDF menu', 'Instagram-friendly menu posts', 'Consistent type, spacing and pricing', '2 rounds of revisions'],
+        how: ['Send your current menu and any photos', 'I redesign it in your style', 'You review, we finalise'],
+        need: ['Current menu with prices', 'Logo and brand colours if you have them', 'Any photos you want used'],
+        delivery: '2-3 days'
+      },
+      cafe: {
+        title: 'Cafe Redesign — Rs 4,395 one-time',
+        blurb: 'The full cafe treatment: site, menu, socials and branding pulled into one look.',
+        get: ['Cafe website with menu and location', 'Redesigned menu, print and digital', 'Social templates and 6 starter posts', 'Google Maps and reviews setup'],
+        how: ['We walk through your cafe and what is working', 'I build the brand pieces and the site', 'You review, we refine, it all goes live together'],
+        need: ['Photos of the space and the food', 'Current menu', 'Logo or a direction you like'],
+        delivery: '7-10 days'
+      },
+      uniform: {
+        title: 'Uniform Customisation with delivery — Rs 800 per T-shirt',
+        blurb: 'Your logo, printed properly on good tees, delivered to you. Custom print optional.',
+        get: ['Custom print on each T-shirt', 'Logo cleanup if the file is rough', 'Delivery included', 'Size breakdown handled'],
+        how: ['Send the logo and the size breakdown', 'I confirm the print and place the order', 'Delivery in 7-10 days'],
+        need: ['Logo file (PNG, SVG or a clear photo)', 'Size and colour breakdown', 'Delivery address'],
+        delivery: '7-10 days'
+      }
+    }
+  };
+
+  /* ---------------- UTILS ---------------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var money = function (n) { return 'Rs ' + Number(n || 0).toLocaleString('en-IN'); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------------- SOUND ---------------- */
+  var audioCtx = null;
+  var soundOn = true;
+  var audioReady = false;
+
+  function ensureAudio() {
+    if (audioReady) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { audioCtx = new AC(); audioReady = true; }
+    } catch (e) {}
+    if (audioCtx && audioCtx.state === 'suspended') {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+  }
+  function beep(freq, dur, type, vol) {
+    if (!soundOn || !audioCtx) return;
+    try {
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.04, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur || 0.1));
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + (dur || 0.1) + 0.02);
+    } catch (e) {}
+  }
+  function toggleMute(btn) {
+    soundOn = !soundOn;
+    if (soundOn) ensureAudio();
+    if (btn) {
+      /* pressed = muted */
+      btn.setAttribute('aria-pressed', soundOn ? 'false' : 'true');
+      btn.setAttribute('aria-label', soundOn ? 'Mute sounds' : 'Unmute sounds');
+      btn.classList.toggle('muted', !soundOn);
+    }
+    if (soundOn) beep(660, 0.08, 'sine', 0.05);
+    toast(soundOn ? 'Sound on' : 'Sound muted');
+  }
+
+  /* ---------------- STATE ---------------- */
+  var state = {
+    step: 1,
+    payScreen: false,
+    sel: {},
+    pay: 'half',
+    extras: { domain: true, hosting: true, management: false },
+    cfg: {
+      website: { pages: [], features: [], name: '' },
+      social: { platforms: [], style: '', goals: '' },
+      ordering: { cats: [], menu: '' },
+      uniform: {
+        qty: 1,
+        color: '#F1EADA',
+        colorName: 'Vanilla',
+        size: 'M',
+        chest: 96,
+        length: 72,
+        shoulder: 44,
+        sleeve: 22,
+        unit: 'cm',
+        print: 'none',
+        designDesc: '',
+        uploadPreview: '',
+        printX: 0,
+        printY: 0,
+        printScale: 1
+      },
+      menu: { desc: '' },
+      cafe: { desc: '' },
+      whatsapp: { desc: '' },
+      contact: { name: '', business: '', phone: '' }
+    }
+  };
+
+  var LOCK_IDS = ['website', 'whatsapp', 'ordering', 'social'];
+
+  function selIds() {
+    return Object.keys(state.sel).filter(function (k) { return !!state.sel[k]; });
+  }
+  function hasWebsite() { return !!state.sel.website; }
+  function uniformQty() {
+    var q = parseInt(state.cfg.uniform.qty, 10);
+    return isNaN(q) || q < 1 ? 1 : q;
+  }
+  function hasPrint() {
+    return state.cfg.uniform.print === 'upload' || state.cfg.uniform.print === 'we-design';
+  }
+  function priceOf(id) {
+    var p = CONFIG.packages[id];
+    if (!p) return 0;
+    if (id === 'uniform') {
+      var count = uniformQty();
+      var extra = hasPrint() ? 400 : 0;
+      return count * (p.price + extra);
+    }
+    return p.price;
+  }
+  function liveTotal() {
+    var s = 0;
+    selIds().forEach(function (id) { s += priceOf(id); });
+    return s;
+  }
+  function getPath(path) {
+    return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, state.cfg);
+  }
+  function setPath(path, v) {
+    var ks = path.split('.');
+    var last = ks.pop();
+    var o = state.cfg;
+    for (var i = 0; i < ks.length; i++) {
+      if (typeof o[ks[i]] !== 'object' || o[ks[i]] === null) o[ks[i]] = {};
+      o = o[ks[i]];
+    }
+    o[last] = v;
+  }
+  function fmtMeasure(cm, unit) {
+    if (unit === 'in') return (cm / 2.54).toFixed(1) + 'in';
+    return cm + 'cm';
+  }
+
+  function totals() {
+    var one = [], year = [], month = [];
+    var oneSum = 0, yearSum = 0, monthFirst = 0, monthRecur = 0;
+
+    selIds().forEach(function (id) {
+      var p = CONFIG.packages[id];
+      if (!p) return;
+      if (id === 'allinone') {
+        monthFirst += p.price;
+        monthRecur += p.monthly;
+        month.push({ name: 'All-in-One', amt: p.price, note: 'first month, then Rs 6,999/month from month 2' });
+      } else if (p.type === 'monthly') {
+        monthFirst += p.price;
+        monthRecur += p.price;
+        month.push({ name: p.name, amt: p.price, note: 'per month' });
+      } else {
+        var amt = priceOf(id);
+        oneSum += amt;
+        var note = 'one-time';
+        if (id === 'uniform') {
+          note = uniformQty() + ' T-shirt' + (uniformQty() > 1 ? 's' : '') + (hasPrint() ? ' + custom print' : '');
+        }
+        one.push({ name: p.name, amt: amt, note: note });
+      }
+    });
+
+    if (hasWebsite()) {
+      if (state.extras.domain) { year.push({ name: 'Domain', amt: 700, note: 'per year' }); yearSum += 700; }
+      if (state.extras.hosting) { year.push({ name: 'Website hosting', amt: 1356, note: 'per year' }); yearSum += 1356; }
+      if (state.extras.management) {
+        month.push({ name: 'Website management', amt: 300, note: 'per month' });
+        monthFirst += 300;
+        monthRecur += 300;
+      }
+    }
+
+    return {
+      one: one, year: year, month: month,
+      oneSum: oneSum, yearSum: yearSum,
+      monthFirst: monthFirst, monthRecur: monthRecur,
+      dueNow: oneSum + yearSum + monthFirst
+    };
+  }
+
+  function paymentAmount() {
+    var t = totals();
+    return state.pay === 'half' ? Math.ceil(t.dueNow / 2) : t.dueNow;
+  }
+
+  function stepsList() {
+    var arr = ['choose', 'customise', 'get'];
+    if (hasWebsite()) arr.push('extras');
+    arr.push('review');
+    return arr;
+  }
+
+  /* ---------------- ROLLING TOTAL ---------------- */
+  var displayedTotal = 0;
+  var rollRAF = 0;
+  function setTotal(n) {
+    var el = $('#flowTotal');
+    if (!el) return;
+    if (n === displayedTotal) { el.textContent = money(n); return; }
+    if (reduceMotion) { displayedTotal = n; el.textContent = money(n); return; }
+    var from = displayedTotal, to = n, t0 = performance.now(), d = 420;
+    if (rollRAF) cancelAnimationFrame(rollRAF);
+    function tick(t) {
+      var p = clamp((t - t0) / d, 0, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = money(Math.round(from + (to - from) * e));
+      if (p < 1) { rollRAF = requestAnimationFrame(tick); }
+      else { displayedTotal = to; el.textContent = money(to); }
+    }
+    rollRAF = requestAnimationFrame(tick);
+  }
+
+  function updateHeadTotal() {
+    var count = selIds().length;
+    var cEl = $('#flowCount');
+    if (cEl) cEl.textContent = count + (count === 1 ? ' item' : ' items');
+    var steps = stepsList();
+    var key = steps[state.step - 1];
+    if (state.payScreen || key === 'review') setTotal(totals().dueNow);
+    else setTotal(liveTotal());
+  }
+
+  /* ---------------- PARTIAL UPDATES (no scroll jump) ---------------- */
+  function pkgActionHTML(id) {
+    var on = !!state.sel[id];
+    var all = !!state.sel.allinone;
+    var locked = all && LOCK_IDS.indexOf(id) > -1;
+    if (locked) {
+      return '<span class="locked">Included in All-in-One</span>';
+    }
+    if (on) {
+      return '<span class="added-chip">Added &#10003;</span>' +
+        '<button type="button" class="btn btn-glass btn-sm" data-action="remove" data-id="' + id + '">Remove</button>';
+    }
+    return '<button type="button" class="btn btn-glass btn-sm" data-action="add" data-id="' + id + '">Add to my plan</button>';
+  }
+
+  function updatePkgCard(id) {
+    var el = document.querySelector('[data-pkg="' + id + '"]');
+    if (!el) return;
+    var on = !!state.sel[id];
+    var all = !!state.sel.allinone;
+    var locked = all && LOCK_IDS.indexOf(id) > -1;
+    el.classList.toggle('is-sel', on);
+    el.classList.toggle('is-locked', locked);
+    var act = el.querySelector('.pkg-act');
+    if (act) act.innerHTML = pkgActionHTML(id);
+  }
+
+  function updateCartBar() {
+    try {
+      var foot = $('#flowFoot');
+      if (!foot) return;
+      var steps = stepsList();
+      var key = steps[state.step - 1];
+      if (key !== 'choose') return;
+      var count = selIds().length;
+      var existing = foot.querySelector('.cartbar');
+      if (!count) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing) {
+        var strongEl = existing.querySelector('.cart-sum strong');
+        var spanEl = existing.querySelector('.cart-sum span');
+        if (strongEl) strongEl.textContent = count + ' item' + (count > 1 ? 's' : '');
+        if (spanEl) spanEl.textContent = money(liveTotal());
+      } else {
+        foot.innerHTML = '<div class="cartbar">' +
+          '<div class="cart-sum"><strong>' + count + ' item' + (count > 1 ? 's' : '') + '</strong><span>' + money(liveTotal()) + '</span></div>' +
+          '<button type="button" class="btn btn-primary btn-continue" data-action="next">CONTINUE</button>' +
+          '</div>';
+      }
+    } catch (e) { console.warn('updateCartBar', e); }
+  }
+
+  function focusCardAction(id, action) {
+    var el = document.querySelector('[data-pkg="' + id + '"] [data-action="' + action + '"]');
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+  }
+
+  /* ---------------- VIEWS: CHOOSE ---------------- */
+  function viewChoose() {
+    var order = ['allinone', 'website', 'whatsapp', 'ordering', 'social', 'menu', 'cafe', 'uniform'];
+    var all = !!state.sel.allinone;
+    var h = '<h2 class="flow-h">Pick what you need</h2>' +
+      '<p class="flow-p">Full prices, nothing hidden. Add as many as you want — you will see the total before you send anything.</p>' +
+      '<div class="pkg-grid">';
+
+    order.forEach(function (id) {
+      var p = CONFIG.packages[id];
+      var on = !!state.sel[id];
+      var locked = all && LOCK_IDS.indexOf(id) > -1;
+      var hero = id === 'allinone';
+      var priceLine = money(p.price);
+      var small = '';
+      if (hero) small = ' <small>first month</small>';
+      else if (id === 'uniform') small = ' <small>per T-shirt</small>';
+      else if (p.type === 'monthly') small = ' <small>per month</small>';
+
+      h += '<article class="pkg' + (hero ? ' pkg-hero' : '') + (on ? ' is-sel' : '') + (locked ? ' is-locked' : '') + '" data-pkg="' + id + '">';
+      if (hero) h += '<span class="badge">BEST VALUE</span>';
+      h += '<h3>' + esc(p.name) + '</h3>';
+      h += '<p class="pkg-price">' + priceLine + small + '</p>';
+      if (hero) h += '<p class="pkg-note">then Rs 6,999/month from month 2</p>';
+      if (p.note && id !== 'uniform') h += '<p class="pkg-note">' + esc(p.note) + '</p>';
+      h += '<ul class="pkg-list">' + (p.includes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      h += '<div class="pkg-act">' + pkgActionHTML(id) + '</div>';
+      h += '</article>';
+    });
+
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------------- VIEWS: UNIFORM BLOCK ---------------- */
+  function printConditionalHTML(u) {
+    if (u.print === 'upload') {
+      return '<div class="print-upload">' +
+        '<input type="file" accept="image/png,image/jpeg" data-action="uniform-upload" aria-label="Upload design file">' +
+        '<p class="tiny" style="margin-top:6px">' + (u.uploadPreview ? 'File loaded. Drag it on the shirt to move, use the slider to resize.' : 'Choose a PNG or JPG file.') + '</p>' +
+        '<label class="clabel" style="margin-top:10px">Print size <span id="val-printscale" style="color:var(--tobacco)">' + Math.round(u.printScale * 100) + '%</span></label>' +
+        '<input type="range" class="measure-slider" min="50" max="150" step="5" value="' + Math.round(u.printScale * 100) + '" data-action="uniform-print-scale">' +
+        '</div>';
+    }
+    if (u.print === 'we-design') {
+      return '<div class="print-design">' +
+        '<label class="cfield"><span class="clabel">Describe your idea</span>' +
+        '<textarea data-action="uniform-design-desc" rows="3" placeholder="A small wordmark on the chest, tobacco on cream, one colour only...">' + esc(u.designDesc) + '</textarea></label>' +
+        '</div>';
+    }
+    return '';
+  }
+
+  function measureSliderHTML(id, label, min, max, val) {
+    var u = state.cfg.uniform;
+    return '<div class="measure-row">' +
+      '<div class="measure-label"><span>' + label + '</span><span id="val-' + id + '">' + fmtMeasure(val, u.unit) + '</span></div>' +
+      '<input type="range" class="measure-slider" min="' + min + '" max="' + max + '" step="1" value="' + val + '" data-action="uniform-measure" data-key="' + id + '" aria-label="' + label + '">' +
+      '</div>';
+  }
+
+  function blockUniform() {
+    var u = state.cfg.uniform;
+    var swatches = [
+      { hex: '#F1EADA', name: 'Vanilla' },
+      { hex: '#2A2522', name: 'Black' },
+      { hex: '#FFFFFF', name: 'White' },
+      { hex: '#2E3A4D', name: 'Navy' },
+      { hex: '#6B6B4E', name: 'Olive' },
+      { hex: '#6E2C2C', name: 'Maroon' },
+      { hex: '#CEC1A8', name: 'Sand' }
+    ];
+    var swatchHTML = swatches.map(function (c) {
+      return '<button type="button" class="swatch' + (u.color.toLowerCase() === c.hex.toLowerCase() ? ' on' : '') +
+        '" data-action="uniform-color" data-color="' + c.hex + '" data-name="' + esc(c.name) +
+        '" style="--sw:' + c.hex + '" aria-label="' + esc(c.name) + '"></button>';
+    }).join('');
+
+    var sizesHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(function (s) {
+      return '<button type="button" class="chip' + (u.size === s ? ' on' : '') + '" data-action="uniform-size" data-size="' + s + '">' + s + '</button>';
+    }).join('');
+
+    var printHTML = [
+      { key: 'none', label: 'No print', note: 'Plain tee, no extra cost' },
+      { key: 'upload', label: 'Upload your own design', note: '+Rs 400 per T-shirt' },
+      { key: 'we-design', label: 'We design it for you', note: '+Rs 400 per T-shirt' }
+    ].map(function (p) {
+      return '<button type="button" class="print-opt' + (u.print === p.key ? ' on' : '') + '" data-action="uniform-print" data-print="' + p.key + '"><b>' + p.label + '</b><em>' + p.note + '</em></button>';
+    }).join('');
+
+    return '<section class="cblock uniform-block"><h3>Uniform customisation</h3>' +
+      '<p class="flow-p" style="margin-bottom:16px">Rs 800 per T-shirt. Design it here, we print and deliver. Custom print is optional.</p>' +
+      '<div class="uniform-grid">' +
+        '<div class="uniform-preview">' +
+          '<div class="tshirt-stage">' +
+            '<div class="tshirt-wrap" id="tshirtWrap">' +
+              '<svg id="tshirtSvg" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+                '<path id="shirtBody" d="M 100,30 Q 125,62 150,62 Q 175,62 200,30 L 255,65 L 280,165 L 220,155 L 220,340 L 80,340 L 80,155 L 20,165 L 45,65 Z" fill="' + u.color + '" stroke="#584738" stroke-width="2" stroke-linejoin="round"/>' +
+                '<path d="M 115,42 Q 150,78 185,42" fill="none" stroke="#584738" stroke-width="1.5" opacity="0.5"/>' +
+                '<g id="printGroup" transform="translate(150,175)"></g>' +
+              '</svg>' +
+            '</div>' +
+          '</div>' +
+          '<p class="tiny">Preview only. Send the file on WhatsApp after you confirm.</p>' +
+        '</div>' +
+        '<div class="uniform-controls">' +
+          '<p class="clabel">Colour</p>' +
+          '<div class="swatches">' + swatchHTML +
+            '<label class="swatch-custom" title="Custom colour"><input type="color" value="' + u.color + '" data-action="uniform-custom-color" aria-label="Custom colour"><span>+</span></label>' +
+          '</div>' +
+          '<p class="clabel">Size</p>' +
+          '<div class="chips">' + sizesHTML + '</div>' +
+          '<div class="measure-head">' +
+            '<p class="clabel">Custom measurements</p>' +
+            '<div class="unit-toggle" role="group" aria-label="Unit">' +
+              '<button type="button" class="unit-btn' + (u.unit === 'cm' ? ' on' : '') + '" data-action="uniform-unit" data-unit="cm">cm</button>' +
+              '<button type="button" class="unit-btn' + (u.unit === 'in' ? ' on' : '') + '" data-action="uniform-unit" data-unit="in">in</button>' +
+            '</div>' +
+          '</div>' +
+          measureSliderHTML('chest', 'Chest', 80, 130, u.chest) +
+          measureSliderHTML('length', 'Length', 60, 85, u.length) +
+          measureSliderHTML('shoulder', 'Shoulder', 36, 56, u.shoulder) +
+          measureSliderHTML('sleeve', 'Sleeve', 16, 30, u.sleeve) +
+          '<p class="clabel">How many T-shirts</p>' +
+          '<div class="stepper">' +
+            '<button type="button" class="stepper-btn" data-action="uniform-dec" aria-label="Decrease">−</button>' +
+            '<span id="uniformQty">' + u.qty + '</span>' +
+            '<button type="button" class="stepper-btn" data-action="uniform-inc" aria-label="Increase">+</button>' +
+          '</div>' +
+          '<p class="clabel">Print (optional)</p>' +
+          '<div class="print-options">' + printHTML + '</div>' +
+          '<div id="printConditional">' + printConditionalHTML(u) + '</div>' +
+          '<div class="uniform-total"><span>Subtotal</span><b id="uniformPrice">' + money(priceOf('uniform')) + '</b></div>' +
+          '<p class="tiny">Custom print: +Rs 400 per T-shirt (optional). Send the file on WhatsApp after you confirm.</p>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  /* ---------------- VIEWS: CUSTOMISE ---------------- */
+  function blockWebsite() {
+    var c = state.cfg.website;
+    return '<section class="cblock"><h3>Website</h3>' +
+      '<label class="cfield"><span class="clabel">Business name</span>' +
+      '<input class="cinput" type="text" data-field="website.name" value="' + esc(c.name) + '" placeholder="e.g. The Doon Bakehouse"></label>' +
+      '<p class="clabel">Pages you want</p>' +
+      chipsHTML('website.pages', ['Home', 'About', 'Menu', 'Services', 'Gallery', 'Contact', 'Order online', 'Blog'], c.pages) +
+      '<p class="clabel">Features</p>' +
+      chipsHTML('website.features', ['WhatsApp button', 'Call button', 'Google Maps', 'Contact form', 'Photo gallery', 'Online ordering', 'Reviews section', 'Multi-language'], c.features) +
+      '</section>';
+  }
+
+  function blockSocial() {
+    var c = state.cfg.social;
+    var ex = 'Warm, film-photo style. Focus on the food and the people. Goal is more walk-ins from Instagram and two reels a week.';
+    return '<section class="cblock"><h3>Social media</h3>' +
+      '<p class="clabel">Platforms</p>' +
+      chipsHTML('social.platforms', ['Instagram', 'Facebook', 'Google Business', 'YouTube Shorts'], c.platforms) +
+      '<label class="cfield"><span class="clabel">Style you like</span>' +
+      '<textarea data-field="social.style" rows="2" placeholder="Warm, film-photo, minimal...">' + esc(c.style) + '</textarea></label>' +
+      fieldHTML('Goal', 'social.goals', 'More walk-ins, more orders...', ex) +
+      '</section>';
+  }
+
+  function blockOrdering() {
+    var c = state.cfg.ordering;
+    var ex = 'Cold Coffee 140, Paneer Wrap 220, Peri Peri Fries 160, Chocolate Brownie 120';
+    return '<section class="cblock"><h3>Digital Ordering and Payment System</h3>' +
+      '<p class="clabel">What should it do</p>' +
+      chipsHTML('ordering.cats', ['Categories', 'Photos', 'Cart', 'WhatsApp orders', 'UPI link', 'Table QR codes'], c.cats) +
+      fieldHTML('Paste your menu items', 'ordering.menu', 'Item name and price, one per line', ex) +
+      '</section>';
+  }
+
+  function chipsHTML(group, opts, selected) {
+    var sel = selected || [];
+    return '<div class="chips">' + opts.map(function (o) {
+      var on = sel.indexOf(o) > -1;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-action="chip" data-group="' + group + '" data-val="' + esc(o) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function fieldHTML(label, path, placeholder, example) {
+    var val = getPath(path) || '';
+    var h = '<label class="cfield"><span class="clabel">' + esc(label) + '</span>' +
+      '<textarea data-field="' + path + '" rows="3" placeholder="' + esc(placeholder || '') + '">' + esc(val) + '</textarea>';
+    if (example) {
+      h += '<em class="ex">' + esc(example) + '</em>' +
+        '<button type="button" class="exbtn" data-action="example" data-field="' + path + '" data-text="' + esc(example) + '">Use this example</button>';
+    }
+    h += '</label>';
+    return h;
+  }
+
+  function viewCustomise() {
+    var sel = selIds();
+    if (!sel.length) {
+      return '<h2 class="flow-h">Nothing selected</h2><p class="flow-p">Go back and pick a package first.</p>';
+    }
+    var h = '<h2 class="flow-h">Tell me the details</h2>' +
+      '<p class="flow-p">Only for what you picked. Skip anything you are unsure about — we will sort it on WhatsApp.</p>';
+    if (state.sel.website) h += blockWebsite();
+    if (state.sel.social || state.sel.allinone) h += blockSocial();
+    if (state.sel.ordering) h += blockOrdering();
+    if (state.sel.uniform) h += blockUniform();
+    if (state.sel.menu) {
+      h += '<section class="cblock"><h3>Menu Redesign</h3>' +
+        fieldHTML('What is on the menu, and what bugs you about the current one?', 'menu.desc',
+          'Pages, items, prices, style you want...',
+          'Three pages of items with prices, currently a photo of an old printed menu. Want it clean, cream and mahogany, readable on a phone.') +
+        '</section>';
+    }
+    if (state.sel.cafe) {
+      h += '<section class="cblock"><h3>Cafe Redesign</h3>' +
+        fieldHTML('Tell me about the cafe', 'cafe.desc',
+          'Seating, vibe, what you sell most, what you want to fix...',
+          'Small 18-seat cafe near Clock Tower. Coffee and sandwiches. Instagram is dead and the menu is a laminated sheet. Want a full refresh, site and menu, plus 6 posts to start.') +
+        '</section>';
+    }
+    if (state.sel.whatsapp) {
+      h += '<section class="cblock"><h3>WhatsApp Ordering + Google Reviews and Maps Setup</h3>' +
+        fieldHTML('Describe what you want', 'whatsapp.desc',
+          'How orders should arrive, what the Google profile should show...',
+          'I want a custom WhatsApp ordering system with item images, a full menu with categories and prices, orders arriving as a tidy message, and a Google Maps profile with photos, timings and a review link.') +
+        '</section>';
+    }
+    return h;
+  }
+
+  /* ---------------- VIEWS: GET ---------------- */
+  function demoCartHTML() {
+    return '<div class="demo">' +
+      '<h4>Demo cart</h4>' +
+      '<div class="demo-row"><span>Cold Coffee x 1</span><span>Rs 140</span></div>' +
+      '<div class="demo-row"><span>Paneer Wrap x 2</span><span>Rs 320</span></div>' +
+      '<div class="demo-row total"><span>Total</span><span>Rs 460</span></div>' +
+      '<button type="button" class="btn btn-glass btn-sm" data-action="demo-pay">Pay with UPI</button>' +
+      '<p class="tiny">This is a demo. No payment is processed here.</p>' +
+      '</div>';
+  }
+
+  function customLines() {
+    var out = [];
+    var sel = selIds();
+    function push(label, val) {
+      if (val == null || val === '') return;
+      if (Array.isArray(val)) {
+        if (!val.length) return;
+        out.push(label + ': ' + val.join(', '));
+      } else {
+        out.push(label + ': ' + val);
+      }
+    }
+    if (sel.indexOf('website') > -1) {
+      push('Business name', state.cfg.website.name);
+      push('Website pages', state.cfg.website.pages);
+      push('Website features', state.cfg.website.features);
+    }
+    if (sel.indexOf('social') > -1 || sel.indexOf('allinone') > -1) {
+      push('Platforms', state.cfg.social.platforms);
+      push('Style', state.cfg.social.style);
+      push('Goal', state.cfg.social.goals);
+    }
+    if (sel.indexOf('ordering') > -1) {
+      push('Ordering features', state.cfg.ordering.cats);
+      push('Menu items', state.cfg.ordering.menu);
+    }
+    if (sel.indexOf('uniform') > -1) {
+      var u = state.cfg.uniform;
+      push('T-shirts', u.qty + ' at Rs ' + (800 + (hasPrint() ? 400 : 0)) + ' each = ' + money(priceOf('uniform')));
+      push('Colour', u.colorName || u.color);
+      push('Size', u.size);
+      push('Measurements',
+        'Chest ' + fmtMeasure(u.chest, u.unit) +
+        ', Length ' + fmtMeasure(u.length, u.unit) +
+        ', Shoulder ' + fmtMeasure(u.shoulder, u.unit) +
+        ', Sleeve ' + fmtMeasure(u.sleeve, u.unit));
+      push('Print',
+        u.print === 'none' ? 'No print' :
+        u.print === 'upload' ? 'Uploaded design (file on WhatsApp)' :
+        'Custom design: ' + (u.designDesc || '(to be discussed)'));
+    }
+    if (sel.indexOf('menu') > -1) push('Menu notes', state.cfg.menu.desc);
+    if (sel.indexOf('cafe') > -1) push('Cafe notes', state.cfg.cafe.desc);
+    if (sel.indexOf('whatsapp') > -1) push('WhatsApp + Maps notes', state.cfg.whatsapp.desc);
+    return out;
+  }
+
+  function customSummaryHTML() {
+    var lines = customLines();
+    if (!lines.length) return '<p class="tiny">Nothing extra added yet.</p>';
+    return '<ul class="sumlist">' + lines.map(function (l) {
+      var i = l.indexOf(': ');
+      var k = i > -1 ? l.slice(0, i) : 'Note';
+      var v = i > -1 ? l.slice(i + 2) : l;
+      return '<li><b>' + esc(k) + '</b>: ' + esc(v) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function viewGet() {
+    var sel = selIds();
+    var h = '<h2 class="flow-h">Here is exactly what you get</h2>' +
+      '<p class="flow-p">Plain English. If something is not listed here, it is not part of the price.</p>';
+
+    sel.forEach(function (id) {
+      var d = CONFIG.details[id];
+      if (!d) return;
+      h += '<article class="getblock">' +
+        '<h3>' + esc(d.title) + '</h3>' +
+        '<p class="getp">' + esc(d.blurb) + '</p>' +
+        '<div class="getcols">' +
+        '<div><h4>You get</h4><ul>' + d.get.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<div><h4>How it works</h4><ol>' + d.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+        '<div><h4>What we need from you</h4><ul>' + d.need.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '</div>' +
+        '<p class="delivery">Delivery: ' + esc(d.delivery) + '</p>';
+      if (id === 'ordering') {
+        h += '<p class="paynote">Payments go directly to the cafe\'s own UPI or bank account. Dunify never holds your money. Payment gateways charge their own fees, not part of Dunify\'s price.</p>' + demoCartHTML();
+      }
+      if (id === 'allinone') {
+        h += '<p class="paynote">Payments go directly to your own UPI or bank account. Dunify never holds your money. Payment gateways charge their own fees, not part of Dunify\'s price.</p>';
+      }
+      h += '</article>';
+    });
+
+    h += '<div class="customsum"><h4>Your customisation</h4>' + customSummaryHTML() +
+      '<button type="button" class="linkbtn" data-action="go" data-step="2">Edit</button></div>';
+    return h;
+  }
+
+  /* ---------------- VIEWS: EXTRAS ---------------- */
+  function extraCardHTML(id, title, amt, desc) {
+    var on = !!state.extras[id];
+    return '<button type="button" class="extra' + (on ? ' on' : '') + '" data-action="extra" data-id="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span><h4>' + esc(title) + '</h4><p>' + esc(desc) + '</p></span>' +
+      '<span style="display:flex;align-items:center;gap:14px"><span class="amt">' + esc(amt) + '</span><span class="tick">&#10003;</span></span>' +
+      '</button>';
+  }
+
+  function viewExtras() {
+    return '<h2 class="flow-h">Running a website costs a little extra</h2>' +
+      '<p class="flow-p">These apply only to the Website package. All-in-One already includes everything here — nothing to add.</p>' +
+      '<div class="extras">' +
+      extraCardHTML('domain', 'Domain', 'Rs 700/yr', 'Your address on the internet. Registered in your name, so you own it.') +
+      extraCardHTML('hosting', 'Website hosting', 'Rs 1,356/yr', 'Where the site actually lives. Fast, secure, renewed yearly.') +
+      extraCardHTML('management', 'Website management', 'Rs 300/mo', 'Small changes, fixes and updates after launch. Optional.') +
+      '</div>';
+  }
+
+  /* ---------------- VIEWS: REVIEW ---------------- */
+  function viewReview() {
+    var t = totals();
+    var adv = Math.ceil(t.dueNow / 2);
+    var bal = t.dueNow - adv;
+    var half = state.pay === 'half';
+    var monthlyOnly = (t.one.length === 0 && t.year.length === 0);
+    var balWhen = monthlyOnly ? 'before the end of month 1' : 'on delivery';
+    var c = state.cfg.contact;
+
+    var h = '<h2 class="flow-h">Review and pay</h2>' +
+      '<p class="flow-p">Fill these three, then place the order. Nothing is charged on this site.</p>' +
+      '<div class="form3">' +
+      '<label class="cfield"><span class="clabel">Your name *</span><input class="cinput" type="text" data-field="contact.name" value="' + esc(c.name) + '" placeholder="Full name" autocomplete="name"></label>' +
+      '<label class="cfield"><span class="clabel">Business name *</span><input class="cinput" type="text" data-field="contact.business" value="' + esc(c.business) + '" placeholder="Business name" autocomplete="organization"></label>' +
+      '<label class="cfield"><span class="clabel">Phone *</span><input class="cinput" type="tel" inputmode="tel" data-field="contact.phone" value="' + esc(c.phone) + '" placeholder="10-digit mobile" autocomplete="tel"></label>' +
+      '</div>';
+
+    h += '<div class="breakdown">';
+    if (t.one.length) {
+      h += '<div class="bd-group"><h4>One-time packages</h4>' + t.one.map(function (x) {
+        return '<div class="bd-row"><span>' + esc(x.name) + '<em>' + esc(x.note) + '</em></span><b>' + money(x.amt) + '</b></div>';
+      }).join('') + '</div>';
+    }
+    if (t.year.length) {
+      h += '<div class="bd-group"><h4>Yearly extras</h4>' + t.year.map(function (x) {
+        return '<div class="bd-row"><span>' + esc(x.name) + '<em>' + esc(x.note) + '</em></span><b>' + money(x.amt) + '</b></div>';
+      }).join('') + '</div>';
+    }
+    if (t.month.length) {
+      h += '<div class="bd-group"><h4>Monthly charges</h4>' + t.month.map(function (x) {
+        return '<div class="bd-row"><span>' + esc(x.name) + '<em>' + esc(x.note) + '</em></span><b>' + money(x.amt) + '</b></div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="bd-total"><span>Total due now</span><strong>' + money(t.dueNow) + '</strong></div>';
+    h += '</div>';
+
+    h += '<div class="paycards">' +
+      '<button type="button" class="paycard' + (half ? ' on' : '') + '" data-action="pay-option" data-opt="half" aria-pressed="' + (half ? 'true' : 'false') + '">' +
+      '<span class="pc-top">Pay 50% now</span>' +
+      '<span class="pc-amt">' + money(adv) + '</span>' +
+      '<span class="pc-note">Minimum advance to start. Balance ' + money(bal) + ' due ' + esc(balWhen) + '.</span>' +
+      '</button>' +
+      '<button type="button" class="paycard' + (!half ? ' on' : '') + '" data-action="pay-option" data-opt="full" aria-pressed="' + (!half ? 'true' : 'false') + '">' +
+      '<span class="pc-top">Pay in full</span>' +
+      '<span class="pc-amt">' + money(t.dueNow) + '</span>' +
+      '<span class="pc-note">Full payment, nothing left to pay on delivery.</span>' +
+      '</button>' +
+      '</div>';
+
+    h += '<p class="terms"><b>The deal:</b> ' + CONFIG.terms.map(esc).join(' ') + '</p>';
+
+    h += '<div class="sendrow">' +
+      '<button type="button" class="btn btn-primary" data-action="place-order" data-requires-form>Place order</button>' +
+      '<button type="button" class="btn btn-glass" data-action="email" data-requires-form>Send by email</button>' +
+      '<button type="button" class="btn btn-glass" data-action="copy">Copy order</button>' +
+      '</div>' +
+      '<p class="formhint" id="formHint">Fill your name, business name and phone to place the order.</p>';
+
+    return h;
+  }
+
+  function viewPayment() {
+    var amt = paymentAmount();
+    var half = state.pay === 'half';
+    return '<div class="payscreen">' +
+      '<p class="eyebrow">Payment</p>' +
+      '<h2 class="flow-h" style="margin:0">' + (half ? 'Minimum advance to start' : 'Full payment') + '</h2>' +
+      '<div class="payamount">' + money(amt) + '</div>' +
+      '<p class="flow-p" style="text-align:center;margin:0">Scan the QR or tap Pay now to open your UPI app. The amount is already filled in.</p>' +
+      '<div class="paybox">' +
+      '<div class="qrwrap" id="qrBox"></div>' +
+      '<div>' +
+      '<span class="clabel">UPI ID</span>' +
+      '<button type="button" class="upicopy" data-action="copy-upi"><span id="upiText">' + esc(CONFIG.upiId) + '</span> · Copy</button>' +
+      '<a class="btn btn-primary" id="payNowBtn" href="#" rel="noopener" style="display:flex;padding:14px 24px;border-radius:16px;justify-content:center">Pay now</a>' +
+      '<p class="tiny">Opens your UPI app with the amount filled in. If the link does not open, copy the UPI ID above.</p>' +
+      '</div>' +
+      '</div>' +
+      '<p class="tiny" style="max-width:44ch">We never collect card, bank or UPI credentials on this site. The payment goes straight to Dunify\'s UPI ID.</p>' +
+      '<button type="button" class="btn btn-glass" data-action="pay-back">Back to review</button>' +
+      '</div>';
+  }
+
+  function buildUpiLink(amt) {
+    return 'upi://pay?pa=' + CONFIG.upiId + '&pn=Dunify&am=' + amt + '&cu=INR';
+  }
+
+  function setupPaymentUI() {
+    try {
+      var amt = paymentAmount();
+      var link = buildUpiLink(amt);
+      var a = document.getElementById('payNowBtn');
+      if (a) a.setAttribute('href', link);
+      var upiText = document.getElementById('upiText');
+      if (upiText) upiText.textContent = CONFIG.upiId;
+
+      var box = document.getElementById('qrBox');
+      if (box) {
+        box.innerHTML = '';
+        try {
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(box, {
+              text: link,
+              width: 160,
+              height: 160,
+              colorDark: '#584738',
+              colorLight: '#F1EADA',
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          } else {
+            box.innerHTML = '<span class="tiny">QR unavailable — copy the UPI ID.</span>';
+          }
+        } catch (e) {
+          box.innerHTML = '<span class="tiny">QR unavailable — copy the UPI ID.</span>';
+        }
+      }
+    } catch (e) { console.warn('payment ui', e); }
+  }
+
+  /* ---------------- FOOT ---------------- */
+  function renderFoot(key) {
+    var foot = $('#flowFoot');
+    if (!foot) return;
+    if (state.payScreen) { foot.innerHTML = ''; return; }
+
+    if (key === 'choose') {
+      if (!selIds().length) { foot.innerHTML = ''; return; }
+      var count = selIds().length;
+      foot.innerHTML = '<div class="cartbar">' +
+        '<div class="cart-sum"><strong>' + count + ' item' + (count > 1 ? 's' : '') + '</strong><span>' + money(liveTotal()) + '</span></div>' +
+        '<button type="button" class="btn btn-primary btn-continue" data-action="next">CONTINUE</button>' +
+        '</div>';
+      return;
+    }
+
+    if (key === 'review') {
+      foot.innerHTML = '<div class="flow-nav"><button type="button" class="btn btn-glass" data-action="back">Back</button><span></span></div>';
+      return;
+    }
+
+    foot.innerHTML = '<div class="flow-nav">' +
+      '<button type="button" class="btn btn-glass" data-action="back">Back</button>' +
+      '<button type="button" class="btn btn-primary btn-continue" data-action="next">CONTINUE</button>' +
+      '</div>';
+  }
+
+  /* ---------------- RENDER ---------------- */
+  function renderFlow() {
+    try {
+      var steps = stepsList();
+      state.step = clamp(state.step, 1, steps.length);
+      var key = steps[state.step - 1];
+
+      var label = $('#stepLabel');
+      var bar = $('#flowBar');
+      if (label) label.textContent = state.payScreen ? 'PAYMENT' : ('STEP ' + state.step + ' / ' + steps.length);
+      if (bar) bar.style.width = (state.payScreen ? 100 : (state.step / steps.length) * 100) + '%';
+
+      var body = $('#flowBody');
+      if (!body) return;
+
+      if (state.payScreen) {
+        body.innerHTML = viewPayment();
+      } else if (key === 'choose') {
+        body.innerHTML = viewChoose();
+      } else if (key === 'customise') {
+        body.innerHTML = viewCustomise();
+      } else if (key === 'get') {
+        body.innerHTML = viewGet();
+      } else if (key === 'extras') {
+        body.innerHTML = viewExtras();
+      } else if (key === 'review') {
+        body.innerHTML = viewReview();
+      }
+
+      renderFoot(key);
+      updateHeadTotal();
+      body.scrollTop = 0;
+
+      if (state.payScreen) {
+        setupPaymentUI();
+      } else if (key === 'customise' && state.sel.uniform) {
+        try { initTshirtDrag(); } catch (e) {}
+        try { updateTshirt(); } catch (e) {}
+        try { updateSvgTouchAction(); } catch (e) {}
+      } else if (key === 'review') {
+        validateReview();
+      }
+    } catch (e) {
+      console.warn('renderFlow', e);
+    }
+  }
+
+  function validateReview() {
+    try {
+      var c = state.cfg.contact;
+      var ok = !!(c.name.trim() && c.business.trim() && c.phone.trim().length >= 6);
+      $$('[data-requires-form]').forEach(function (b) { b.disabled = !ok; });
+      var hint = $('#formHint');
+      if (hint) hint.style.opacity = ok ? '0' : '1';
+    } catch (e) {}
+  }
+
+  /* ---------------- FLOW ACTIONS ---------------- */
+  function openFlow() {
+    var flow = $('#flow');
+    if (!flow) return;
+    state.step = 1;
+    state.payScreen = false;
+    flow.classList.add('open');
+    flow.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    renderFlow();
+    var close = $('.flow-close');
+    if (close) close.focus();
+  }
+  function closeFlow() {
+    var flow = $('#flow');
+    if (!flow) return;
+    flow.classList.remove('open');
+    flow.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+  }
+  function goStep(n) {
+    var steps = stepsList();
+    state.payScreen = false;
+    state.step = clamp(n, 1, steps.length);
+    renderFlow();
+  }
+
+  /* -------- add / remove with partial updates -------- */
+  function addPkg(id) {
+    if (!CONFIG.packages[id]) return;
+    if (id === 'allinone') {
+      state.sel.allinone = true;
+      LOCK_IDS.forEach(function (k) { delete state.sel[k]; });
+    } else {
+      if (state.sel.allinone) return;
+      state.sel[id] = true;
+    }
+    beep(520, 0.06, 'triangle', 0.05);
+
+    updatePkgCard(id);
+    if (id === 'allinone') LOCK_IDS.forEach(updatePkgCard);
+    updateHeadTotal();
+    updateCartBar();
+    focusCardAction(id, 'remove');
+  }
+
+  function removePkg(id) {
+    delete state.sel[id];
+    beep(300, 0.09, 'sine', 0.045);
+    updatePkgCard(id);
+    /* FIX: removing All-in-One must unlock the four included packages again */
+    if (id === 'allinone') LOCK_IDS.forEach(updatePkgCard);
+    updateHeadTotal();
+    updateCartBar();
+    focusCardAction(id, 'add');
+  }
+
+  /* -------- extras toggle with partial update -------- */
+  function toggleExtra(id) {
+    state.extras[id] = !state.extras[id];
+    beep(state.extras[id] ? 560 : 340, 0.06, 'sine', 0.04);
+    var el = document.querySelector('[data-action="extra"][data-id="' + id + '"]');
+    if (el) {
+      el.classList.toggle('on', state.extras[id]);
+      el.setAttribute('aria-pressed', state.extras[id] ? 'true' : 'false');
+    }
+    updateHeadTotal();
+  }
+
+  /* -------- pay option with partial update -------- */
+  function setPayOption(opt) {
+    state.pay = opt === 'full' ? 'full' : 'half';
+    beep(520, 0.05, 'sine', 0.035);
+    $$('.paycard').forEach(function (c) {
+      var isOn = c.getAttribute('data-opt') === state.pay;
+      c.classList.toggle('on', isOn);
+      c.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+  }
+
+  /* -------- chips / example -------- */
+  function toggleChip(el) {
+    var g = el.getAttribute('data-group');
+    var v = el.getAttribute('data-val');
+    var arr = getPath(g);
+    if (!Array.isArray(arr)) { arr = []; setPath(g, arr); }
+    var i = arr.indexOf(v);
+    if (i > -1) arr.splice(i, 1); else arr.push(v);
+    var on = i === -1;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    beep(on ? 600 : 380, 0.05, 'sine', 0.03);
+  }
+
+  function useExample(el) {
+    var f = el.getAttribute('data-field');
+    var t = el.getAttribute('data-text') || '';
+    setPath(f, t);
+    var box = document.querySelector('[data-field="' + f + '"]');
+    if (box && box.tagName === 'TEXTAREA') {
+      box.value = t;
+      box.focus();
+    }
+    toast('Example filled in');
+  }
+
+  /* ---------------- UNIFORM UPDATES ---------------- */
+  function updateUniformPrice() {
+    try {
+      var el = document.getElementById('uniformPrice');
+      if (el) el.textContent = money(priceOf('uniform'));
+      updateHeadTotal();
+      updateCartBar();
+    } catch (e) {}
+  }
+
+  function updateTshirt() {
+    try {
+      var u = state.cfg.uniform;
+      var body = document.getElementById('shirtBody');
+      if (body) body.setAttribute('fill', u.color);
+
+      var wrap = document.getElementById('tshirtWrap');
+      if (wrap) {
+        var sx = 0.95 + ((u.chest - 80) / 50) * 0.10;
+        var sy = 0.96 + ((u.length - 60) / 25) * 0.08;
+        wrap.style.transform = 'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      }
+
+      var pg = document.getElementById('printGroup');
+      if (pg) {
+        var tx = 150 + u.printX;
+        var ty = 175 + u.printY;
+        pg.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(' + u.printScale + ')');
+        if (u.print === 'upload' && u.uploadPreview) {
+          pg.innerHTML = '<image href="' + u.uploadPreview + '" x="-40" y="-40" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>';
+        } else if (u.print === 'we-design') {
+          pg.innerHTML = '<rect x="-35" y="-35" width="70" height="70" fill="none" stroke="#584738" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" rx="4"/><text x="0" y="5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#584738" opacity="0.8">Your design</text>';
+        } else {
+          pg.innerHTML = '';
+        }
+      }
+    } catch (e) {}
+  }
+
+  function updateSvgTouchAction() {
+    try {
+      var svg = document.getElementById('tshirtSvg');
+      if (!svg) return;
+      var active = (state.cfg.uniform.print === 'upload' && !!state.cfg.uniform.uploadPreview);
+      svg.style.touchAction = active ? 'none' : 'pan-y';
+    } catch (e) {}
+  }
+
+  function initTshirtDrag() {
+    var svg = document.getElementById('tshirtSvg');
+    if (!svg || svg.__bound) return;
+    svg.__bound = true;
+
+    svg.addEventListener('pointerdown', function (e) {
+      var u = state.cfg.uniform;
+      if (u.print !== 'upload' || !u.uploadPreview) return;
+
+      var pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      var m = svg.getScreenCTM();
+      if (!m) return;
+      var svgPt = pt.matrixTransform(m.inverse());
+
+      var cx = 150 + u.printX;
+      var cy = 175 + u.printY;
+      var half = 40 * u.printScale;
+      if (Math.abs(svgPt.x - cx) > half || Math.abs(svgPt.y - cy) > half) return;
+
+      e.preventDefault();
+      var startX = u.printX;
+      var startY = u.printY;
+
+      function onMove(ev) {
+        var p = svg.createSVGPoint();
+        p.x = ev.clientX;
+        p.y = ev.clientY;
+        var m2 = svg.getScreenCTM();
+        if (!m2) return;
+        var sp = p.matrixTransform(m2.inverse());
+        u.printX = startX + (sp.x - svgPt.x);
+        u.printY = startY + (sp.y - svgPt.y);
+        updateTshirt();
+      }
+      function onUp() {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+      }
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    });
+  }
+
+  function setPrintMode(mode) {
+    state.cfg.uniform.print = mode;
+    $$('[data-action="uniform-print"]').forEach(function (btn) {
+      var p = btn.getAttribute('data-print');
+      btn.classList.toggle('on', p === mode);
+    });
+    var cond = document.getElementById('printConditional');
+    if (cond) cond.innerHTML = printConditionalHTML(state.cfg.uniform);
+    updateTshirt();
+    updateUniformPrice();
+    updateSvgTouchAction();
+  }
+
+  function handleUpload(input) {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    if (!/image\/(png|jpeg|jpg)/i.test(file.type)) {
+      toast('Please choose a PNG or JPG file');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var max = 400;
+            var w = img.width, h = img.height;
+            var scale = Math.min(1, max / Math.max(w, h));
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            state.cfg.uniform.uploadPreview = canvas.toDataURL('image/png');
+            updateTshirt();
+            updateSvgTouchAction();
+            var cond = document.getElementById('printConditional');
+            if (cond) cond.innerHTML = printConditionalHTML(state.cfg.uniform);
+          } catch (err) {
+            state.cfg.uniform.uploadPreview = e.target.result;
+            updateTshirt();
+            var cond2 = document.getElementById('printConditional');
+            if (cond2) cond2.innerHTML = printConditionalHTML(state.cfg.uniform);
+          }
+        };
+        img.onerror = function () {
+          state.cfg.uniform.uploadPreview = e.target.result;
+          updateTshirt();
+        };
+        img.src = e.target.result;
+      } catch (err) {
+        state.cfg.uniform.uploadPreview = e.target.result;
+        updateTshirt();
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------------- MESSAGE ---------------- */
+  function buildMessage() {
+    var t = totals();
+    var half = state.pay === 'half';
+    var adv = Math.ceil(t.dueNow / 2);
+    var bal = t.dueNow - adv;
+    var L = [];
+    L.push('New project — Dunify');
+    L.push('');
+    L.push('ITEMS');
+    selIds().forEach(function (id) {
+      var p = CONFIG.packages[id];
+      L.push('- ' + p.name + ' — ' + money(priceOf(id)) + (id === 'uniform' ? ' (' + uniformQty() + ' T-shirts)' : ''));
+    });
+    L.push('');
+    L.push('CUSTOMISATION');
+    var cs = customLines();
+    if (cs.length) cs.forEach(function (l) { L.push('- ' + l); });
+    else L.push('- nothing added');
+    L.push('');
+    L.push('CHARGES');
+    t.one.forEach(function (x) { L.push('- One-time: ' + x.name + ' — ' + money(x.amt)); });
+    t.year.forEach(function (x) { L.push('- Yearly: ' + x.name + ' — ' + money(x.amt) + ' ' + x.note); });
+    t.month.forEach(function (x) { L.push('- Monthly: ' + x.name + ' — ' + x.note); });
+    L.push('TOTAL DUE NOW: ' + money(t.dueNow));
+    L.push('');
+    L.push('PAYMENT');
+    if (half) L.push('Pay 50% now — ' + money(adv) + ' now, ' + money(bal) + ' on delivery');
+    else L.push('Pay in full — ' + money(t.dueNow) + ', nothing left to pay on delivery');
+    L.push('');
+    L.push('CONTACT');
+    L.push('Name: ' + state.cfg.contact.name);
+    L.push('Business: ' + state.cfg.contact.business);
+    L.push('Phone: ' + state.cfg.contact.phone);
+    return L.join('\n');
+  }
+
+  function sendWA() {
+    try {
+      var msg = buildMessage();
+      var url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function placeOrder() {
+    var ok = sendWA();
+    beep(720, 0.09, 'sine', 0.05);
+    state.payScreen = true;
+    renderFlow();
+    toast(ok ? 'Order opened in WhatsApp' : 'Payment screen ready — send from WhatsApp');
+  }
+
+  function sendEmail() {
+    try {
+      var msg = buildMessage();
+      var subject = 'Dunify project — ' + (state.cfg.contact.business || 'new enquiry');
+      window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg);
+      state.payScreen = true;
+      renderFlow();
+    } catch (e) { toast('Could not open email'); }
+  }
+
+  function copyOrder() {
+    var msg = buildMessage();
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast('Order copied');
+      } catch (e) { toast('Copy failed'); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () { toast('Order copied'); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    } catch (e) { done(); }
+  }
+
+  function copyPhone() {
+    copyText(CONFIG.phoneText, 'Number copied: ' + CONFIG.phoneText);
+  }
+
+  /* ---------------- SHEEN ---------------- */
+  function triggerSheen(btn) {
+    try {
+      if (!btn) return;
+      btn.classList.remove('sheen');
+      void btn.offsetWidth;
+      btn.classList.add('sheen');
+      setTimeout(function () { btn.classList.remove('sheen'); }, 700);
+    } catch (e) {}
+  }
+
+  /* ---------------- GLOBAL CLICK DELEGATION ---------------- */
+  function onDocClick(e) {
+    var sheenBtn = e.target && e.target.closest ? e.target.closest('.btn-glass, .btn-primary') : null;
+    if (sheenBtn && !sheenBtn.disabled) triggerSheen(sheenBtn);
+
+    var el = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!el) return;
+    var action = el.getAttribute('data-action');
+    try {
+      switch (action) {
+        case 'start': e.preventDefault(); openFlow(); break;
+        case 'flow-close': e.preventDefault(); closeFlow(); break;
+        case 'add': e.preventDefault(); addPkg(el.getAttribute('data-id')); break;
+        case 'remove': e.preventDefault(); removePkg(el.getAttribute('data-id')); break;
+        case 'chip': e.preventDefault(); toggleChip(el); break;
+        case 'example': e.preventDefault(); useExample(el); break;
+        case 'next': e.preventDefault(); goStep(state.step + 1); break;
+        case 'back': e.preventDefault(); goStep(state.step - 1); break;
+        case 'go': e.preventDefault(); goStep(parseInt(el.getAttribute('data-step'), 10) || 1); break;
+        case 'extra': e.preventDefault(); toggleExtra(el.getAttribute('data-id')); break;
+        case 'pay-option': e.preventDefault(); setPayOption(el.getAttribute('data-opt')); break;
+        case 'pay-back': e.preventDefault(); state.payScreen = false; renderFlow(); break;
+        case 'place-order': e.preventDefault(); placeOrder(); break;
+        case 'email': e.preventDefault(); sendEmail(); break;
+        case 'copy': e.preventDefault(); copyOrder(); break;
+        case 'copy-upi': e.preventDefault(); copyText(CONFIG.upiId, 'UPI ID copied: ' + CONFIG.upiId); break;
+        case 'demo-pay': e.preventDefault(); toast('Demo only'); break;
+        case 'mute': e.preventDefault(); toggleMute(el); break;
+        case 'faq': e.preventDefault(); toggleFaq(el); break;
+        case 'tel':
+          if (!window.matchMedia('(pointer:coarse)').matches) {
+            e.preventDefault();
+            copyPhone();
+          }
+          break;
+        case 'uniform-color':
+          e.preventDefault();
+          state.cfg.uniform.color = el.getAttribute('data-color');
+          state.cfg.uniform.colorName = el.getAttribute('data-name');
+          $$('[data-action="uniform-color"]').forEach(function (sw) {
+            sw.classList.toggle('on', sw.getAttribute('data-color') === state.cfg.uniform.color);
+          });
+          updateTshirt();
+          beep(480, 0.04, 'sine', 0.03);
+          break;
+        case 'uniform-size':
+          e.preventDefault();
+          state.cfg.uniform.size = el.getAttribute('data-size');
+          $$('[data-action="uniform-size"]').forEach(function (c) {
+            c.classList.toggle('on', c.getAttribute('data-size') === state.cfg.uniform.size);
+          });
+          beep(520, 0.04, 'sine', 0.03);
+          break;
+        case 'uniform-unit':
+          e.preventDefault();
+          state.cfg.uniform.unit = el.getAttribute('data-unit');
+          $$('[data-action="uniform-unit"]').forEach(function (b) {
+            b.classList.toggle('on', b.getAttribute('data-unit') === state.cfg.uniform.unit);
+          });
+          ['chest', 'length', 'shoulder', 'sleeve'].forEach(function (k) {
+            var v = document.getElementById('val-' + k);
+            if (v) v.textContent = fmtMeasure(state.cfg.uniform[k], state.cfg.uniform.unit);
+          });
+          beep(440, 0.04, 'sine', 0.03);
+          break;
+        case 'uniform-inc':
+          e.preventDefault();
+          state.cfg.uniform.qty = Math.min(99, uniformQty() + 1);
+          var qEl = document.getElementById('uniformQty');
+          if (qEl) qEl.textContent = state.cfg.uniform.qty;
+          updateUniformPrice();
+          beep(560, 0.05, 'sine', 0.03);
+          break;
+        case 'uniform-dec':
+          e.preventDefault();
+          state.cfg.uniform.qty = Math.max(1, uniformQty() - 1);
+          var qEl2 = document.getElementById('uniformQty');
+          if (qEl2) qEl2.textContent = state.cfg.uniform.qty;
+          updateUniformPrice();
+          beep(360, 0.05, 'sine', 0.03);
+          break;
+        case 'uniform-print':
+          e.preventDefault();
+          setPrintMode(el.getAttribute('data-print'));
+          beep(520, 0.05, 'sine', 0.035);
+          break;
+        case 'uniform-upload':
+          break;
+        default: break;
+      }
+    } catch (err) {
+      console.warn('action failed: ' + action, err);
+    }
+  }
+
+  /* ---------------- INPUT DELEGATION ---------------- */
+  function onDocInput(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+
+    try {
+      var action = t.getAttribute('data-action');
+      if (action === 'uniform-measure') {
+        var key = t.getAttribute('data-key');
+        var val = parseInt(t.value, 10);
+        if (!isNaN(val)) {
+          state.cfg.uniform[key] = val;
+          var vEl = document.getElementById('val-' + key);
+          if (vEl) vEl.textContent = fmtMeasure(val, state.cfg.uniform.unit);
+          updateTshirt();
+        }
+        return;
+      }
+      if (action === 'uniform-print-scale') {
+        var s = parseInt(t.value, 10);
+        if (!isNaN(s)) {
+          state.cfg.uniform.printScale = s / 100;
+          var psEl = document.getElementById('val-printscale');
+          if (psEl) psEl.textContent = s + '%';
+          updateTshirt();
+        }
+        return;
+      }
+      if (action === 'uniform-custom-color') {
+        var hex = t.value || '#000000';
+        state.cfg.uniform.color = hex;
+        state.cfg.uniform.colorName = 'Custom ' + hex;
+        $$('[data-action="uniform-color"]').forEach(function (sw) {
+          sw.classList.toggle('on', sw.getAttribute('data-color') === hex);
+        });
+        updateTshirt();
+        return;
+      }
+      if (action === 'uniform-design-desc') {
+        state.cfg.uniform.designDesc = t.value;
+        return;
+      }
+
+      var field = t.getAttribute('data-field');
+      if (!field) return;
+      setPath(field, t.value);
+      if (field.indexOf('contact.') === 0) validateReview();
+    } catch (err) {}
+  }
+
+  function onDocChange(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    try {
+      if (t.getAttribute('data-action') === 'uniform-upload') {
+        handleUpload(t);
+      }
+    } catch (err) {}
+  }
+
+  /* ---------------- FAQ ---------------- */
+  function toggleFaq(btn) {
+    try {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      $$('.faq-q').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        if (b.nextElementSibling) b.nextElementSibling.style.maxHeight = '0px';
+      });
+      if (!open && panel) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- NAV / PROGRESS / REVEAL ---------------- */
+  function initNav() {
+    var nav = $('#nav');
+    if (!nav) return;
+    var onScroll = function () {
+      if (window.scrollY > 24) nav.classList.add('shrink');
+      else nav.classList.remove('shrink');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var hero = document.querySelector('.hero');
+    if ('IntersectionObserver' in window && hero) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          nav.classList.toggle('past-hero', !en.isIntersecting);
+        });
+      }, { threshold: 0.08 });
+      io.observe(hero);
+    } else {
+      nav.classList.add('past-hero');
+    }
+  }
+
+  function initProgress() {
+    var bar = $('#progBar');
+    if (!bar) return;
+    var raf = 0;
+    function update() {
+      raf = 0;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+      bar.style.width = clamp(p, 0, 100) + '%';
+    }
+    window.addEventListener('scroll', function () {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  }
+
+  function initReveal() {
+    var els = $$('.reveal');
+    if (!els.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    els.forEach(function (el) { el.classList.add('pre'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.remove('pre');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------------- FOCUS TRAP IN FLOW ---------------- */
+  function trapFocus(e) {
+    if (e.key !== 'Tab') return;
+    var flow = document.getElementById('flow');
+    if (!flow || !flow.classList.contains('open')) return;
+    var focusables = flow.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      try { last.focus(); } catch (err) {}
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      try { first.focus(); } catch (err) {}
+    }
+  }
+
+  /* ---------------- INIT ---------------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    } catch (e) {}
+
+    try { initNav(); } catch (e) { console.warn(e); }
+    try { initProgress(); } catch (e) { console.warn(e); }
+    try { initReveal(); } catch (e) { console.warn(e); }
+
+    document.addEventListener('click', onDocClick, false);
+    document.addEventListener('input', onDocInput, false);
+    document.addEventListener('change', onDocChange, false);
+
+    document.addEventListener('pointerdown', ensureAudio, { once: true, passive: true });
+    document.addEventListener('keydown', ensureAudio, { once: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var flow = document.getElementById('flow');
+        if (flow && flow.classList.contains('open')) closeFlow();
+      }
+      try { trapFocus(e); } catch (err) {}
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
