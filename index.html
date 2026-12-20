@@ -30,6 +30,7 @@
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.08}
   h2{font-size:clamp(34px,4.6vw,54px)}
@@ -494,7 +495,8 @@
   .route .amt{font-family:"Playfair Display",Georgia,serif;font-size:48px;font-weight:600;letter-spacing:-.02em;line-height:1;margin-top:18px;color:var(--burgundy)}
   .route .per{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);margin-top:7px;letter-spacing:.04em}
   .route ul{list-style:none;margin:24px 0 8px;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px;font-size:15.5px;font-weight:600;flex:1}
-  .route li{display:flex;gap:11px;align-items:baseline}
+  .route li{display:block;padding-left:27px;position:relative}
+  .route li .y,.route li .n{position:absolute;left:0;top:0}
   .route li .y{color:var(--gold);font-weight:900}
   .route li .n{color:#c9b8ba;font-weight:900}
   .route li.off{color:#a08b8f}
@@ -590,11 +592,11 @@
   /* sticky plan tray — plans window only */
   .sticky-bar{display:none}
   body[data-screen="plans"] .sticky-bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,253,248,.98);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(51,24,43,.12);padding:11px 18px;padding-bottom:calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .sticky-inner{display:flex;align-items:center;gap:14px;width:100%;min-width:0;max-width:1180px;margin:0 auto}
-  .sticky-price{line-height:1.15;flex:1 1 auto;min-width:0;overflow:hidden}
+  .sticky-inner{display:flex;align-items:center;gap:14px;width:100%;min-width:0;max-width:1180px;margin:0 auto;flex:1 1 auto}
+  .sticky-price{line-height:1.15;flex:1 1 0;min-width:0;overflow:hidden}
   .sticky-price b{font-size:18px;display:block;letter-spacing:-.02em;white-space:normal;color:var(--burgundy)}
   .sticky-price span{font-size:12.5px;font-weight:700;color:var(--muted);white-space:normal}
-  .sticky-bar .btn{min-height:52px;font-size:15.5px;padding:11px 24px;white-space:nowrap;flex:none}
+  .sticky-bar .btn{min-height:52px;font-size:15.5px;padding:11px 24px;white-space:normal;text-align:center;flex:0 1 auto;min-width:0}
   .tray-pop{animation:popIn .5s cubic-bezier(.2,.8,.25,1)}
   body[data-screen="plans"] .screen-pad{padding-bottom:150px}
   @media(max-width:560px){.sticky-price b{font-size:15.5px;white-space:normal}.sticky-price span{font-size:11px;white-space:normal;line-height:1.3;display:block}.sticky-bar .btn{padding:11px 16px;font-size:14.5px}}
@@ -752,7 +754,7 @@
   .route.featured .card-art{border:1px solid rgba(230,207,163,.55)}
 
   .plans-hero{position:relative;background:linear-gradient(155deg,#3d1a30,var(--plum) 55%,#24101e);border:1px solid rgba(201,164,92,.55);border-radius:30px;box-shadow:0 40px 80px rgba(51,24,43,.32);padding:46px 46px 40px;color:#faf6ef;overflow:visible}
-  .plans-hero::before{content:"";position:absolute;width:520px;height:520px;right:-210px;top:-280px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.34),transparent 65%);pointer-events:none}
+  .plans-hero::before{content:"";position:absolute;width:min(520px,100%);height:min(520px,100%);right:0;top:0;border-radius:30px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.34),transparent 65%);pointer-events:none}
   .plans-hero .stamp{position:relative;background:rgba(250,246,239,.08);color:var(--gold-soft);border-color:rgba(230,207,163,.55)}
   .plans-hero h2{position:relative;color:#fff;font-size:clamp(40px,5.4vw,64px)}
   .plans-hero h2 em{color:var(--gold-soft)}
@@ -843,9 +845,42 @@
   .receipt .btn-wa:hover{background:var(--gold2)}
   .burst-dot{position:fixed;z-index:95;width:9px;height:9px;border-radius:50%;pointer-events:none}
 
+  /* All-in-One hero — shown once, at the top of Our plans */
+  .route.aio-hero{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:42px;background:linear-gradient(150deg,#fdf3d7,#f7ead0);color:var(--ink);border:1px solid var(--gold);box-shadow:var(--shadow)}
+  .screen.active .route.aio-hero{animation:pop3d .7s .08s cubic-bezier(.2,.8,.25,1) backwards}
+  .route.aio-hero:hover{transform:translateY(-6px);box-shadow:0 34px 62px rgba(51,24,43,.24)}
+  .aio-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .aio-main .card-art{align-self:stretch;height:104px;font-size:29px;margin-top:16px}
+  .route.aio-hero:has(.add-btn[aria-pressed="true"]) .pick{display:none}
+  .route.aio-hero .route-name{color:#9a7b3f}
+  .route.aio-hero h3{color:var(--burgundy);font-size:44px}
+  .route.aio-hero .for{color:#57464c;min-height:0;font-size:17px}
+  .route.aio-hero .amt{color:var(--burgundy);font-size:64px}
+  .route.aio-hero .per{color:var(--muted)}
+  .route.aio-hero .add-btn{background:var(--burgundy);color:#faf6ef;border-color:var(--burgundy);margin-top:26px;align-self:stretch}
+  .route.aio-hero .add-btn:hover{background:var(--plum);color:#faf6ef}
+  .route.aio-hero .add-btn[aria-pressed="true"]{background:var(--gold);color:#2e1b24;border-color:var(--gold)}
+  .aio-side{min-width:0;border-left:1px solid rgba(176,138,74,.45);padding-left:48px;display:flex;flex-direction:column}
+  .aio-side-title{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#9a7b3f}
+  .route.aio-hero ul{border-top:0;padding-top:0;margin:20px 0 0;flex:none;font-size:16.5px;gap:14px}
+  .route.aio-hero li .y{color:#9a7b3f}
+  .aio-note{margin-top:auto;padding-top:24px;color:#57464c;font-weight:600;font-size:15.5px}
+  .builder-hint{background:linear-gradient(150deg,#fdf3d7,#f7ead0);border:1px solid rgba(176,138,74,.6);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .builder-hint p{color:#57464c;font-weight:600}
+  .builder-hint p b{color:var(--burgundy)}
+  .builder-hint p+p{margin-top:6px}
+  @media(max-width:900px){
+    .route.aio-hero{grid-template-columns:1fr;gap:30px;padding:32px 26px}
+    .aio-side{border-left:0;border-top:1px solid rgba(176,138,74,.45);padding-left:0;padding-top:26px}
+    .route.aio-hero h3{font-size:38px}
+    .route.aio-hero .amt{font-size:52px}
+    .aio-main .card-art{height:84px;font-size:24px}
+    .aio-note{margin-top:20px;padding-top:0}
+  }
+
   .own-ticker{margin:0 0 30px;background:var(--plum)}
   .own-panel{position:relative;border:1px solid rgba(201,164,92,.55);box-shadow:0 40px 80px rgba(51,24,43,.34)}
-  .own-panel::before{content:"";position:absolute;width:540px;height:540px;right:-230px;top:-290px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.32),transparent 65%);pointer-events:none}
+  .own-panel::before{content:"";position:absolute;width:min(540px,100%);height:min(540px,100%);right:0;top:0;border-radius:28px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.32),transparent 65%);pointer-events:none}
   .own-panel .chip-a{top:-18px;right:36px}
   .own-panel .chip-b{bottom:-16px;left:36px}
   .own-grid{position:relative}
@@ -1570,85 +1605,42 @@
         <span class="float-chip chip-b" aria-hidden="true">Free sample first<small>before any advance</small></span>
         <span class="stamp">No hidden charges · ever</span>
         <h2 tabindex="-1" data-screen-title>Our plans, <em>priced upfront.</em></h2>
-        <p class="lede">Start with one of these three routes. Every individual package is below too — tap <strong>Add to my plan</strong> and your exact total, advance included, builds itself live. None of them fit? <button type="button" class="text-link" data-go="own">Make your own plan</button> with your own budget.</p>
-        <div class="hero-stats" aria-hidden="true"><span>8 packages</span><span>No commission to Dunify</span><span>50% advance only</span><span>Cancel monthly anytime</span></div>
-        <div class="sample-ticker" aria-hidden="true"><span class="track"><span>Website ₹2,999</span>✦<span>Bookings &amp; pickup ₹5,999</span>✦<span>Reels ₹300 each</span>✦<span>Cafe redesign ₹4,395</span>✦<span>WhatsApp + Maps ₹1,859</span>✦<span>Menu ₹1,000</span>✦<span>Tees ₹599</span>✦<span>All-in-One ₹7,999</span>✦<span>Website ₹2,999</span>✦<span>Bookings &amp; pickup ₹5,999</span>✦<span>Reels ₹300 each</span>✦<span>Cafe redesign ₹4,395</span>✦<span>WhatsApp + Maps ₹1,859</span>✦<span>Menu ₹1,000</span>✦<span>Tees ₹599</span>✦<span>All-in-One ₹7,999</span>✦</span></div>
+        <p class="lede">One All-in-One plan at the top, or pick only the individual packages you need below — each plan appears once. Tap <strong>Add to my plan</strong> and your exact total, advance included, builds itself live at the bottom. None of them fit? <button type="button" class="text-link" data-go="own">Make your own plan</button> with your own budget.</p>
+        <div class="hero-stats" aria-hidden="true"><span>All-in-One + 7 individual packages</span><span>No commission to Dunify</span><span>50% advance only</span><span>Cancel monthly anytime</span></div>
       </div>
 
-      <div class="compare-grid">
-        <article class="route">
-          <span class="card-art art-web" aria-hidden="true">cafe-aroma.in</span>
-          <span class="route-name" style="color:#8a3a4d">Route 1 · Start online</span>
-          <h3>Website only</h3>
-          <p class="for">You just need to look legit when people Google you.</p>
-          <span class="amt">₹2,999</span>
-          <span class="per">ONE-TIME + ₹2,056/YR DOMAIN &amp; HOSTING</span>
-          <ul>
-            <li><span class="y">✓</span> 5-page website, live in 5–7 days</li>
-            <li><span class="y">✓</span> WhatsApp &amp; call buttons</li>
-            <li><span class="y">✓</span> Google basics + Maps pin</li>
-            <li class="off"><span class="n">—</span> Reservations &amp; pickup preorders</li>
-            <li class="off"><span class="n">—</span> Social media / reels</li>
-            <li class="off"><span class="n">—</span> Maintenance included</li>
-          </ul>
-          <button type="button" class="add-btn" data-add="website" data-label="Add Website to my plan" aria-pressed="false">Add Website to my plan</button>
-        </article>
-
-        <article class="route">
-          <span class="card-art art-cafe" aria-hidden="true">Before → After</span>
-          <span class="route-name" style="color:#9a7b3f">Route 2 · Cafe makeover</span>
-          <h3>Cafe Redesign</h3>
-          <p class="for">Your place is good, but online it looks like three different cafes.</p>
-          <span class="amt">₹4,395</span>
-          <span class="per">ONE-TIME · DONE IN 7–10 DAYS</span>
-          <ul>
-            <li><span class="y">✓</span> Cafe website with menu &amp; location</li>
-            <li><span class="y">✓</span> Redesigned menu, print + digital</li>
-            <li><span class="y">✓</span> Social templates + 6 starter posts</li>
-            <li><span class="y">✓</span> Google Maps &amp; reviews setup</li>
-            <li class="off"><span class="n">—</span> Reservations &amp; pickup preorders</li>
-            <li class="off"><span class="n">—</span> Monthly reels after launch</li>
-          </ul>
-          <button type="button" class="add-btn" data-add="cafe" data-label="Add Cafe Redesign to my plan" aria-pressed="false">Add Cafe Redesign to my plan</button>
-        </article>
-
-        <article class="route featured">
+      <article class="route featured aio-hero" data-pkg-row="allinone">
+        <div class="aio-main">
           <span class="pick">★ Our pick for most cafes</span>
           <span class="card-art art-all" aria-hidden="true">Everything. Handled.</span>
-          <span class="route-name" style="color:var(--gold-soft)">Route 3 · Everything handled</span>
+          <span class="route-name">All-in-One · Everything handled</span>
           <h3>All-in-One</h3>
           <p class="for">You run the cafe. We run everything online. Done.</p>
           <span class="amt">₹7,999</span>
           <span class="per">FIRST MONTH · THEN ₹6,999/MONTH · CANCEL ANYTIME</span>
-          <ul>
-            <li><span class="y">✓</span> Website built <b>and maintained</b></li>
-            <li><span class="y">✓</span> Reservations &amp; pickup preorders on WhatsApp</li>
-            <li><span class="y">✓</span> WhatsApp bookings + Maps &amp; reviews</li>
-            <li><span class="y">✓</span> <b>15 reels/month</b> included · extra reels ₹300 each</li>
-            <li><span class="y">✓</span> No hidden charges</li>
-            <li><span class="y">✓</span> Saves ₹6,858 vs buying separately (₹14,857)</li>
-          </ul>
           <button type="button" class="add-btn" data-add="allinone" data-label="Add All-in-One to my plan" aria-pressed="false">Add All-in-One to my plan</button>
-        </article>
-      </div>
+        </div>
+        <div class="aio-side">
+          <p class="aio-side-title">Everything included</p>
+          <ul>
+            <li><span class="y">✓</span> Website built <b>and maintained</b> — domain, hosting &amp; management included</li>
+            <li><span class="y">✓</span> Reservations &amp; pickup preorders on WhatsApp</li>
+            <li><span class="y">✓</span> WhatsApp bookings + Google Maps &amp; reviews</li>
+            <li><span class="y">✓</span> <b>15 reels/month</b> included · extra reels ₹300 each, only if you ask</li>
+            <li><span class="y">✓</span> No hidden charges</li>
+            <li><span class="y">✓</span> Live in <b>7 days</b> · saves ₹6,858 vs buying separately (₹14,857)</li>
+          </ul>
+          <p class="aio-note">Don&rsquo;t need everything? The seven individual packages are right below — pick only what you need.</p>
+        </div>
+      </article>
       <p class="compare-note">Not sure which fits? <button type="button" class="text-link" data-quiz-open>Pick a plan in 30 seconds</button> — a few taps, total updates live, sent straight to Dunify on WhatsApp.</p>
 
       <div class="plans-band">
-        <span class="sec-tag"><i aria-hidden="true"></i> All eight packages</span>
-        <h2>Every plan we offer.</h2>
-        <p class="lede">One-time or monthly is marked on every card. Add what you want — the bill at the bottom of this window stays exact.</p>
+        <span class="sec-tag"><i aria-hidden="true"></i> Individual packages</span>
+        <h2>Or pick only <em>what you need.</em></h2>
+        <p class="lede">Seven packages, each shown once. One-time or monthly is marked on every card — add what you want and the bill at the bottom of this window stays exact.</p>
 
         <div class="pkg-grid">
-          <article class="pkg c-green" data-pkg-row="allinone">
-            <span class="card-art art-all" aria-hidden="true">Everything. Handled.</span>
-            <span class="badge">★ Best value</span>
-            <h3>All-in-One</h3>
-            <p class="blurb">Site, reservations and pickup preorders, Maps and 15 reels a month included. Extra reels ₹300 each, only on your demand.</p>
-            <ul><li>Website + maintenance</li><li>Reservations &amp; pickup preorders</li><li>WhatsApp bookings + Maps</li><li>15 reels/month included</li></ul>
-            <div class="price-block"><span class="amt">₹7,999</span><p class="per">First month · then ₹6,999/mo</p><p class="delivery">Live in <b>7 days</b> · saves ₹6,858</p></div>
-            <button type="button" class="add-btn" data-add="allinone" data-label="Add to my plan" aria-pressed="false">Add to my plan</button>
-          </article>
-
           <article class="pkg" data-pkg-row="website">
             <span class="card-art art-web" aria-hidden="true">cafe-aroma.in</span>
             <span class="badge">Start here</span>
@@ -1724,7 +1716,7 @@
       </div>
 
       <div class="sub-head" id="builder">
-        <span class="sec-tag"><i aria-hidden="true"></i> Mix &amp; match</span>
+        <span class="sec-tag"><i aria-hidden="true"></i> Your bill</span>
         <h2>Your exact total, <span class="hl">before you commit.</span></h2>
         <p class="lede">One-time, monthly and yearly costs stay separate on the bill — no hidden charges. Send it to Dunify on WhatsApp when it looks right.</p>
         <div class="sample-ticker" aria-hidden="true"><span class="track"><span>Tap Add</span>✦<span>Bill updates live</span>✦<span>50% advance shown</span>✦<span>Send on WhatsApp</span>✦<span>Free sample first</span>✦<span>Tap Add</span>✦<span>Bill updates live</span>✦<span>50% advance shown</span>✦<span>Send on WhatsApp</span>✦<span>Free sample first</span>✦</span></div>
@@ -1732,11 +1724,14 @@
 
       <div class="builder-grid">
         <div>
-          <h3 class="sub">Pick what you need</h3>
-          <ul class="pick-list" id="pickList"></ul>
+          <h3 class="sub">Fine-tune your plan</h3>
+          <div class="builder-hint">
+            <p><b>Added a plan above?</b> It is already on your bill.</p>
+            <p>Options for reels, T-shirt quantity and website extras appear here when they are in your plan — set them, then send the bill on WhatsApp.</p>
+          </div>
 
           <div id="socialOpts" hidden>
-            <h3 class="sub">Social media / reels — you choose</h3>
+            <h3 class="sub">Reels — quantity &amp; package</h3>
             <div class="pick-sub" role="radiogroup" aria-label="How do you want reels?">
               <label class="check"><input type="radio" name="socialMode" id="socialPerReel" checked /> Per reel — ₹300 each, on your demand</label>
               <label class="check"><input type="radio" name="socialMode" id="socialMonthly" /> Monthly package — 15 reels for ₹4,000/mo</label>
@@ -1753,7 +1748,7 @@
           </div>
 
           <div id="uniformOpts" hidden>
-            <h3 class="sub">Uniform T-shirts</h3>
+            <h3 class="sub">T-shirt quantity</h3>
             <div class="pick-sub">
               <span>How many shirts?</span>
               <span class="qty" role="group" aria-label="Number of T-shirts">
@@ -2116,19 +2111,6 @@
   function socialMonthly(){ return $('socialMonthly').checked; }
   function socialIncomplete(){ return !!sel.social && !socialMonthly() && reelQty === 0; }
 
-  var pickList = $('pickList');
-  ORDER.forEach(function(id){
-    var p = PACKAGES[id];
-    var li = document.createElement('li');
-    li.className = 'pick' + (id === 'allinone' ? ' pick-star' : '');
-    li.setAttribute('data-pick', id);
-    li.innerHTML =
-      '<span class="pick-name">' + (id === 'allinone' ? '★ ' : '') + p.name + '<small>' + p.sub + '</small></span>' +
-      '<span class="pick-amt">' + money(p.price) + '<small>' + p.per + '</small></span>' +
-      '<button type="button" class="add-btn" data-add="' + id + '" data-label="Add" aria-pressed="false">Add</button>';
-    pickList.appendChild(li);
-  });
-
   function totals(){
     var lines = [], dueNow = 0, monthlyAfter = 0, yearly = 0;
     ORDER.forEach(function(id){
@@ -2258,9 +2240,9 @@
       render();
       var t = totals();
       toast(id === 'uniform'
-        ? 'Uniform T-shirts added — choose how many in the builder below'
+        ? 'Uniform T-shirts added — choose how many in the bill section below'
         : id === 'social'
-          ? 'Social reels added — choose per reel (₹300) or monthly (15 for ₹4,000) in the builder below'
+          ? 'Social reels added — choose per reel (₹300) or monthly (15 for ₹4,000) in the bill section below'
           : PACKAGES[id].name + ' added · plan total ' + money(t.dueNow));
       if (!reduceMotion.matches) {
         var tray = document.querySelector('.sticky-price');
